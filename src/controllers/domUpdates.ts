@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { avatars, projects } from '../data';
 import { getMissionAverage, getMissionProgress } from '../progress';
 import { state, setState } from '../state';
@@ -51,7 +52,7 @@ function showMissionToast(mission: { title: string; xpReward: string }) {
       </svg>
     </div>
     <div class="toast-body">
-      <strong>¡Misión completada!</strong>
+      <strong>${t("¡Misión completada!")}</strong>
       <span>${mission.title}</span>
     </div>
     <div class="toast-xp">
@@ -166,7 +167,7 @@ export const updateProjectDetails = () => {
   if (summaryEl) summaryEl.textContent = project.summary;
   if (tagsEl)    tagsEl.innerHTML      = tagRow(project.stack);
   if (linkEl)    linkEl.href           = activeUrl;
-  if (labelEl)   labelEl.textContent   = activeTab === 'demo' ? 'Ver Demo' : 'Ver Proyecto';
+  if (labelEl)   labelEl.textContent   = activeTab === 'demo' ? t('Ver Demo') : t('Ver Proyecto');
 
   document.querySelectorAll<HTMLElement>('[data-project]').forEach((button) => {
     const isActive = Number(button.dataset.project) === state.selectedProject;
@@ -263,8 +264,8 @@ export const updateAvatar = () => {
   const avatar = avatars[state.selectedAvatar];
   document.querySelectorAll<HTMLImageElement>('[data-character]').forEach((image) => {
     image.src = image.dataset.character === 'lobby'
-      ? (image.alt = `Skin actual: ${avatar.name}`, avatar.full)
-      : (image.alt = `Avatar de ${avatar.name}`, avatar.full);
+      ? (image.alt = `${t('Skin actual:')} ${avatar.name}`, avatar.full)
+      : (image.alt = `${t('Avatar de')} ${avatar.name}`, avatar.full);
   });
   document.querySelectorAll<HTMLElement>('[data-avatar]').forEach((button) => {
     const isActive = Number(button.dataset.avatar) === state.selectedAvatar;

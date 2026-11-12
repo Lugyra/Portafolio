@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 // src/components/lobby.ts
 import { avatars, projects } from '../data';
 import { icon } from '../icons';
@@ -24,7 +25,7 @@ export const ProjectFloatingList = (): HTMLElement => {
   const wrapper = document.createElement('div');
   wrapper.className = `project-float-list ${state.projectListOpen ? 'open' : ''}`;
   wrapper.setAttribute('data-project-list', '');
-  wrapper.setAttribute('aria-label', 'Lista flotante de proyectos');
+  wrapper.setAttribute('aria-label', t('Lista flotante de proyectos'));
 
   projects.forEach((item, index) => {
     const button = document.createElement('button');
@@ -91,18 +92,18 @@ export const LobbyScreen = (): HTMLElement => {
   charImg.className = 'lobby-character';
   charImg.setAttribute('data-character', 'lobby');
   charImg.src = avatar.full;
-  charImg.alt = `Skin actual: ${avatar.name}`;
+  charImg.alt = `${t('Skin actual:')} ${avatar.name}`;
   stage.appendChild(charImg);
   section.appendChild(stage);
 
   // ── CTA del proyecto ─────────────────────────────────────────────────────
   const projectCta = document.createElement('section');
   projectCta.className = 'project-cta';
-  projectCta.setAttribute('aria-label', 'Proyecto seleccionado');
+  projectCta.setAttribute('aria-label', t('Proyecto seleccionado'));
 
   const eyebrow = document.createElement('p');
   eyebrow.className = 'eyebrow';
-  eyebrow.textContent = 'Modo seleccionado';
+  eyebrow.textContent = t('Modo seleccionado');
   projectCta.appendChild(eyebrow);
 
   const h1 = document.createElement('h1');
@@ -130,7 +131,7 @@ export const LobbyScreen = (): HTMLElement => {
   const tabBar = document.createElement('div');
   tabBar.className = 'project-tab-bar';
   tabBar.setAttribute('role', 'tablist');
-  tabBar.setAttribute('aria-label', 'Acción del proyecto');
+  tabBar.setAttribute('aria-label', t('Acción del proyecto'));
   tabBar.setAttribute('data-project-tab-bar', '');
 
   const repoTab = document.createElement('button');
@@ -143,7 +144,7 @@ export const LobbyScreen = (): HTMLElement => {
   repoTab.setAttribute('aria-controls', repoPanelId);
   if (!hasRepo) {
     repoTab.setAttribute('aria-disabled', 'true');
-    repoTab.setAttribute('title', 'Sin repositorio disponible');
+    repoTab.setAttribute('title', t('Sin repositorio disponible'));
   }
   repoTab.innerHTML = `<span class="tab-icon">${repoIcon}</span><span class="tab-label">Repo</span>${!hasRepo ? '<span class="tab-na"></span>' : ''}`;
   tabBar.appendChild(repoTab);
@@ -158,7 +159,7 @@ export const LobbyScreen = (): HTMLElement => {
   demoTab.setAttribute('aria-controls', demoPanelId);
   if (!hasDemo) {
     demoTab.setAttribute('aria-disabled', 'true');
-    demoTab.setAttribute('title', 'Sin demo disponible');
+    demoTab.setAttribute('title', t('Sin demo disponible'));
   }
   demoTab.innerHTML = `<span class="tab-icon">${demoIcon}</span><span class="tab-label">Demo</span>${!hasDemo ? '<span class="tab-na"></span>' : ''}`;
   tabBar.appendChild(demoTab);
@@ -184,7 +185,7 @@ export const LobbyScreen = (): HTMLElement => {
 
   const spanLabel = document.createElement('span');
   spanLabel.setAttribute('data-action-label', '');
-  spanLabel.textContent = activeTab === 'demo' ? 'Ver Demo' : 'Ver Proyecto';
+  spanLabel.textContent = activeTab === 'demo' ? t('Ver Demo') : t('Ver Proyecto');
   link.appendChild(spanLabel);
 
   const arrowWrap = document.createElement('span');
@@ -206,7 +207,7 @@ export const LobbyScreen = (): HTMLElement => {
   scrollBtn.type = 'button';
   scrollBtn.setAttribute('data-open-projects', '');
   const spanScroll = document.createElement('span');
-  spanScroll.textContent = 'Scroll para ver proyectos';
+  spanScroll.textContent = t('Scroll para ver proyectos');
   scrollBtn.appendChild(spanScroll);
   scrollBtn.appendChild(document.createElement('i'));
   section.appendChild(scrollBtn);

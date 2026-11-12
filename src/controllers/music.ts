@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { icon } from '../icons';
 import {  setState } from '../state';
 import { formatTime } from '../utils';
@@ -127,7 +128,7 @@ export function initMusicPlayer(): void {
 
   function setPlayIcon(playing: boolean): void {
     playBtn!.innerHTML = icon(playing ? 'pause' : 'play');
-    playBtn!.setAttribute('aria-label', playing ? 'Pausar música' : 'Reproducir música');
+    playBtn!.setAttribute('aria-label', playing ? t('Pausar música') : t('Reproducir música'));
   }
 
   function setProgress(current: number, duration: number): void {
@@ -158,16 +159,16 @@ export function initMusicPlayer(): void {
   function syncMeta(): void {
     if (!player) return;
     const data = player.getVideoData();
-    const t    = cleanText(data?.title);
+    const title = cleanText(data?.title);
     const a    = cleanText(data?.author);
 
-    if (!t) {
+    if (!title) {
       if (metaRetryTimer) clearTimeout(metaRetryTimer);
       metaRetryTimer = window.setTimeout(syncMeta, 600);
       return;
     }
 
-    titleEl!.textContent  = t || 'Sin título';
+    titleEl!.textContent  = title || t('Sin título');
     artistEl!.textContent = a || '';
   }
 

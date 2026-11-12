@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { BackgroundLayer, StatusPanel } from './status';
 import { CareerScreen } from './career';
 import { LobbyScreen, ProjectFloatingList } from './lobby';
@@ -16,7 +17,7 @@ export const renderApp = (root: HTMLElement) => {
   const toastContainer = document.createElement('div');
   toastContainer.className = 'mission-toast-container';
   toastContainer.setAttribute('aria-live', 'polite');
-  toastContainer.setAttribute('aria-label', 'Notificaciones de misión');
+  toastContainer.setAttribute('aria-label', t('Notificaciones de misión'));
   main.appendChild(toastContainer);
 
   const components: Component[] = [

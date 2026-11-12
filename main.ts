@@ -1,3 +1,4 @@
+import { language } from './src/i18n';
 import './src/styles/base.css';
 import './src/styles/career.css';
 import './src/styles/lobby.css';
@@ -15,5 +16,6 @@ if (!root) {
   throw new Error('Missing #root mount element');
 }
 
+document.documentElement.lang = language;
 renderApp(root);
 bootApp();

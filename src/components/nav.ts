@@ -1,10 +1,11 @@
+import { t } from '../i18n';
 // src/components/nav.ts
 import { navItems } from '../data';
 import { state } from '../state';
 
 export const Navigation = () => `
   <header class="top-nav">
-    <nav aria-label="Navegación principal" role="navigation">
+    <nav aria-label="${t("Navegación principal")}" role="navigation">
       ${navItems
         .map(
           (item) => `

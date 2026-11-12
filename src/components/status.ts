@@ -1,6 +1,7 @@
+import { t } from '../i18n';
 export const StatusPanel = () => `
-  <aside class="status-panel" aria-label="Estado del portafolio">
-    <p>Estado: Online</p>
+  <aside class="status-panel" aria-label="${t("Estado del portafolio")}">
+    <p>${t("Estado: Online")}</p>
     <span data-fps-ms>-- FPS | --ms</span>
   </aside>
 `;

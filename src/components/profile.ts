@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { avatars } from '../data';
 import { state } from '../state';
 import { screenClass } from '../utils';
@@ -8,11 +9,11 @@ export const ProfileScreen = () => {
   return `
     <section id="who-i-am" data-section="who-i-am" class="${screenClass('who-i-am', state.activeSection, 'profile-screen section-grid')}">
       <div class="panel-title">
-        <p class="eyebrow">Taquilla del portafolio</p>
+        <p class="eyebrow">${t("Taquilla del portafolio")}</p>
         <h2>Who I Am</h2>
       </div>
 
-      <div class="avatar-slots" aria-label="Selector de personajes">
+      <div class="avatar-slots" aria-label="${t("Selector de personajes")}">
         ${avatars
           .map(
             (item, index) => `
@@ -28,11 +29,11 @@ export const ProfileScreen = () => {
       <div class="profile-character">
         <canvas class="energy-canvas" aria-hidden="true"></canvas>
         <div class="pedestal-rings compact" aria-hidden="true"><span></span><span></span></div>
-        <img data-character="profile" src="${avatar.full}" alt="Avatar de ${avatar.name}">
+        <img data-character="profile" src="${avatar.full}" alt="${t('Avatar de')} ${avatar.name}">
       </div>
 
       <article class="bio-panel">
-        <p class="eyebrow">Biografia del jugador</p>
+        <p class="eyebrow">${t("Biografia del jugador")}</p>
         <h3 data-profile-bio-title>${avatar.bioTitle}</h3>
         <p data-profile-bio-text>${avatar.bioText}</p>
         <div class="stat-grid">

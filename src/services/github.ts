@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 // Fetches public GitHub stats and injects them into the career screen.
 
 const USERNAME = 'Luis-Angel-G';
@@ -123,6 +124,6 @@ export async function initGithubStats(): Promise<void> {
   } catch {
     container.classList.add('gh-error');
     const loadingEl = container.querySelector<HTMLElement>('.gh-loading');
-    if (loadingEl) loadingEl.textContent = 'No se pudo cargar';
+    if (loadingEl) loadingEl.textContent = t('No se pudo cargar');
   }
 }

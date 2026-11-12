@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { getMissionAverage, getMissionProgress } from '../progress';
 import { state } from '../state';
 import type { MissionProgress } from '../types';
@@ -41,7 +42,7 @@ const missionCard = (mission: MissionProgress): string => `
           <span data-mission-xp="${mission.key}">${mission.xpReward}</span>
         </span>
         <button type="button" class="mission-action-btn" data-scroll="${mission.target}">
-          ${mission.completed ? '✓ Completada' : mission.actionLabel}
+          ${mission.completed ? t('✓ Completada') : mission.actionLabel}
         </button>
       </div>
 
@@ -77,17 +78,17 @@ export const MissionsScreen = () => {
       <div class="mission-layout">
 
         <!-- Izquierda: rail de pestañas -->
-        <aside class="mission-tabs" aria-label="Categorías de misiones">
-          <button class="active" type="button" aria-label="Misiones principales">XP</button>
+        <aside class="mission-tabs" aria-label="${t("Categorías de misiones")}">
+          <button class="active" type="button" aria-label="${t("Misiones principales")}">XP</button>
         </aside>
 
         <!-- Centro: tablero -->
         <div class="mission-board">
 
           <div class="panel-title wide">
-            <p class="eyebrow">Islas de creadores</p>
-            <h2>Misiones</h2>
-            <p>Completa objetivos explorando el portafolio. Cada misión completada desaparece con una recompensa de XP.</p>
+            <p class="eyebrow">${t("Islas de creadores")}</p>
+            <h2>${t("Misiones")}</h2>
+            <p>${t("Completa objetivos explorando el portafolio. Cada misión completada desaparece con una recompensa de XP.")}</p>
           </div>
 
           ${Object.entries(phases).map(([cat, catMissions]) => `
@@ -106,9 +107,9 @@ export const MissionsScreen = () => {
         <!-- Derecha: resumen de temporada -->
         <aside class="mission-summary">
           <div class="season-header">
-            <p class="eyebrow">Temporada actual</p>
+            <p class="eyebrow">${t("Temporada actual")}</p>
             <strong data-season-progress class="season-pct">${missionAverage}%</strong>
-            <span class="season-label">Progreso global</span>
+            <span class="season-label">${t("Progreso global")}</span>
           </div>
 
           <div class="meter season-meter">
@@ -118,11 +119,11 @@ export const MissionsScreen = () => {
           <div class="mission-counter-grid">
             <div class="mission-counter-cell">
               <strong data-completed-count>${completedCount}</strong>
-              <small>Completadas</small>
+              <small>${t("Completadas")}</small>
             </div>
             <div class="mission-counter-cell">
               <strong data-pending-count>${totalCount - completedCount}</strong>
-              <small>Pendientes</small>
+              <small>${t("Pendientes")}</small>
             </div>
             <div class="mission-counter-cell">
               <strong>${totalCount}</strong>
