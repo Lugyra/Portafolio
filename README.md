@@ -1,6 +1,6 @@
 # Victory Grid Portfolio
 
-Enlace al deploy: [https://luis-angel-g.github.io/Portafolio/](https://luis-angel-g.github.io/Portafolio/)
+Enlace al deploy: [https://lugyra.github.io/Portafolio/](https://lugyra.github.io/Portafolio/)
 
 ## Reflexión
 

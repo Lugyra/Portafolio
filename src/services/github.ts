@@ -1,7 +1,7 @@
 import { t } from '../i18n';
 // Fetches public GitHub stats and injects them into the career screen.
 
-const USERNAME = 'Luis-Angel-G';
+const USERNAME = 'Lugyra';
 
 const ORGS = [
   'Base-de-Datos-1-2026',

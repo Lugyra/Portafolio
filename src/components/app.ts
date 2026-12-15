@@ -45,7 +45,7 @@ export const renderApp = (root: HTMLElement) => {
   const footer = document.createElement('div');
   footer.innerHTML = `
     <footer class="footer-bar">
-      <a href="https://github.com/Luis-Angel-G" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://github.com/Lugyra" target="_blank" rel="noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/luis-angel-gir%C3%B3n-ar%C3%A9valo-0b185a321/" target="_blank" rel="noreferrer">LinkedIn</a>
     </footer>
   `;
