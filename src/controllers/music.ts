@@ -1,301 +1,122 @@
 import { t } from '../i18n';
 import { icon } from '../icons';
-import {  setState } from '../state';
-import { formatTime } from '../utils';
+import { state, setState, subscribe } from '../state';
 
-// ─── YouTube IFrame API types ────────────────────────────────────────────────
+const levelKey = 'victory-grid-volume';
+const muteKey = 'victory-grid-muted';
 
-interface YTPlayer {
-  playVideo(): void;
-  pauseVideo(): void;
-  nextVideo(): void;
-  previousVideo(): void;
-  loadPlaylist(opts: { list: string; listType: string; index: number; startSeconds: number }): void;
-  cuePlaylist(opts: { list: string; listType: string; index: number; startSeconds: number }): void;
-  seekTo(seconds: number, allowSeekAhead: boolean): void;
-  getCurrentTime(): number;
-  getDuration(): number;
-  getPlaylistIndex(): number;
-  getVideoData(): { title?: string; author?: string; video_id?: string };
-  setVolume(volume: number): void;
-  mute(): void;
-  unMute(): void;
-  getPlayerState(): number;
-  destroy(): void;
+function clock(seconds: number) {
+  if (!Number.isFinite(seconds)) return '0:00';
+  return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 }
 
-interface YTEvent {
-  data: number;
-  target: YTPlayer;
-}
+export function initMusicPlayer() {
+  const panel = document.querySelector<HTMLElement>('.music-player')!;
+  const audio = panel.querySelector('audio')!;
+  const files = panel.querySelector<HTMLInputElement>('[data-local-files]')!;
+  const pick = panel.querySelector<HTMLButtonElement>('[data-pick-files]')!;
+  const title = panel.querySelector<HTMLElement>('[data-track-title]')!;
+  const status = panel.querySelector<HTMLElement>('[data-track-status]')!;
+  const play = panel.querySelector<HTMLButtonElement>('[data-audio-play]')!;
+  const prev = panel.querySelector<HTMLButtonElement>('[data-audio-prev]')!;
+  const next = panel.querySelector<HTMLButtonElement>('[data-audio-next]')!;
+  const seek = panel.querySelector<HTMLInputElement>('[data-audio-progress]')!;
+  const volume = panel.querySelector<HTMLInputElement>('[data-volume]')!;
+  const mute = panel.querySelector<HTMLButtonElement>('[data-mute]')!;
+  let queue: File[] = [];
+  let index = 0;
+  let source = '';
 
-interface YTReadyEvent {
-  target: YTPlayer;
-}
+  // Only preferences are persisted. The audio stays on the visitor's device.
+  try {
+    const level = Number(localStorage.getItem(levelKey) ?? 20);
+    if (Number.isFinite(level) && level >= 0 && level <= 100) volume.value = String(level);
+    audio.muted = localStorage.getItem(muteKey) === 'true';
+  } catch { /* Storage may be disabled. */ }
 
-declare global {
-  interface Window {
-    YT?: {
-      Player: new (
-        elementId: string | HTMLElement,
-        options: {
-          width?: number | string;
-          height?: number | string;
-          playerVars?: Record<string, string | number | boolean>;
-          events?: {
-            onReady?: (e: YTReadyEvent) => void;
-            onStateChange?: (e: YTEvent) => void;
-            onError?: (e: YTEvent) => void;
-          };
-        }
-      ) => YTPlayer;
-      PlayerState: {
-        UNSTARTED: number;
-        ENDED: number;
-        PLAYING: number;
-        PAUSED: number;
-        BUFFERING: number;
-        CUED: number;
-      };
-    };
-    onYouTubeIframeAPIReady?: () => void;
+  function updateVolume() {
+    audio.volume = volume.valueAsNumber / 100;
+    const silent = audio.muted || volume.valueAsNumber === 0;
+    volume.style.setProperty('--fill', volume.value + '%');
+    panel.querySelector('output')!.value = silent ? '0%' : volume.value + '%';
+    mute.innerHTML = icon(silent ? 'volumeOff' : 'volume');
+    mute.setAttribute('aria-label', silent ? t('Activar sonido') : t('Silenciar'));
+    try {
+      localStorage.setItem(levelKey, volume.value);
+      localStorage.setItem(muteKey, String(audio.muted));
+    } catch { /* Keep the in-memory settings. */ }
   }
-}
+  updateVolume();
+  volume.oninput = () => { audio.muted = false; updateVolume(); };
+  mute.onclick = () => {
+    if (!volume.valueAsNumber) {
+      volume.value = '20';
+      audio.muted = false;
+    } else audio.muted = !audio.muted;
+    updateVolume();
+  };
 
-// ─── Playlist ID ─────────────────────────────────────────────────────────────
-// https://youtube.com/playlist?list=PLRpXyUQM3FyxbC8MtCoYVdo3qCQtfh-3w
-const PLAYLIST_ID = 'PLRpXyUQM3FyxbC8MtCoYVdo3qCQtfh-3w';
-
-// ─── Load YouTube API once ───────────────────────────────────────────────────
-let apiReady: Promise<void> | null = null;
-
-function loadYouTubeAPI(): Promise<void> {
-  if (apiReady) return apiReady;
-
-  apiReady = new Promise<void>((resolve) => {
-    if (window.YT?.Player) {
-      resolve();
-      return;
-    }
-
-    const prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      prev?.();
-      resolve();
-    };
-
-    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
-      const script = document.createElement('script');
-      script.src = 'https://www.youtube.com/iframe_api';
-      script.async = true;
-      document.head.appendChild(script);
-    }
-  });
-
-  return apiReady;
-}
-
-// ─── Main init ───────────────────────────────────────────────────────────────
-export function initMusicPlayer(): void {
-  // DOM refs
-  const host       = document.querySelector<HTMLDivElement>('[data-youtube-player]');
-  const playBtn    = document.querySelector<HTMLButtonElement>('[data-audio-play]');
-  const prevBtn    = document.querySelector<HTMLButtonElement>('[data-audio-prev]');
-  const nextBtn    = document.querySelector<HTMLButtonElement>('[data-audio-next]');
-  const progressEl = document.querySelector<HTMLInputElement>('[data-audio-progress]');
-  const timeCur    = document.querySelector<HTMLElement>('[data-time-current]');
-  const timeDur    = document.querySelector<HTMLElement>('[data-time-duration]');
-  const titleEl    = document.querySelector<HTMLElement>('[data-track-title]');
-  const artistEl   = document.querySelector<HTMLElement>('[data-track-artist]');
-
-  if (!host || !playBtn || !prevBtn || !nextBtn ||
-      !progressEl || !timeCur || !timeDur || !titleEl || !artistEl) {
-    console.warn('[music] Missing DOM nodes, skipping init');
-    return;
+  function updateTime() {
+    const valid = Number.isFinite(audio.duration) && audio.duration > 0;
+    seek.disabled = !valid;
+    seek.value = valid ? String(100 * audio.currentTime / audio.duration) : '0';
+    seek.style.setProperty('--fill', seek.value + '%');
+    panel.querySelector('[data-time-current]')!.textContent = clock(audio.currentTime);
+    panel.querySelector('[data-time-duration]')!.textContent = clock(audio.duration);
   }
+  audio.ontimeupdate = audio.ondurationchange = updateTime;
+  seek.oninput = () => {
+    if (!seek.disabled) audio.currentTime = audio.duration * seek.valueAsNumber / 100;
+  };
 
-  // Create a real div element for YT to target
-  const playerDiv = document.createElement('div');
-  playerDiv.id = 'yt-iframe-target';
-  host.appendChild(playerDiv);
-
-  let player: YTPlayer | null = null;
-  let progressTimer: number | null = null;
-  let metaRetryTimer: number | null = null;
-  let seekingFromUser = false;
-
-  // ── UI helpers ─────────────────────────────────────────────────────────────
-
-  function setPlayIcon(playing: boolean): void {
-    playBtn!.innerHTML = icon(playing ? 'pause' : 'play');
-    playBtn!.setAttribute('aria-label', playing ? t('Pausar música') : t('Reproducir música'));
-  }
-
-  function setProgress(current: number, duration: number): void {
-    const pct = duration > 0 ? (current / duration) * 100 : 0;
-    if (!seekingFromUser) {
-      progressEl!.value = String(pct);
-      progressEl!.style.setProperty('--fill', `${pct}%`);
-    }
-    timeCur!.textContent  = formatTime(current);
-    timeDur!.textContent  = formatTime(duration);
-  }
-
-  function clearProgress(): void {
-    progressEl!.value = '0';
-    progressEl!.style.setProperty('--fill', '0%');
-    timeCur!.textContent = '0:00';
-    timeDur!.textContent = '0:00';
-  }
-
-  // YouTube strips HTML entities and truncates titles; clean it up
-  function cleanText(raw: string | undefined): string {
-    if (!raw) return '';
-    const txt = document.createElement('textarea');
-    txt.innerHTML = raw;
-    return txt.value.trim();
-  }
-
-  function syncMeta(): void {
-    if (!player) return;
-    const data = player.getVideoData();
-    const title = cleanText(data?.title);
-    const a    = cleanText(data?.author);
-
-    if (!title) {
-      if (metaRetryTimer) clearTimeout(metaRetryTimer);
-      metaRetryTimer = window.setTimeout(syncMeta, 600);
-      return;
-    }
-
-    titleEl!.textContent  = title || t('Sin título');
-    artistEl!.textContent = a || '';
-  }
-
-  function startProgressLoop(): void {
-    if (progressTimer) return;
-    progressTimer = window.setInterval(() => {
-      if (!player) return;
-      const cur = player.getCurrentTime() ?? 0;
-      const dur = player.getDuration()    ?? 0;
-      setProgress(cur, dur);
-    }, 500);
-  }
-
-  function stopProgressLoop(): void {
-    if (progressTimer) {
-      clearInterval(progressTimer);
-      progressTimer = null;
-    }
-  }
-
-  // ── Event bindings ─────────────────────────────────────────────────────────
-
-  playBtn.addEventListener('click', () => {
-    if (!player) return;
-    const ps = window.YT?.PlayerState;
-    if (!ps) return;
-    const s = player.getPlayerState();
-    if (s === ps.PLAYING) {
-      player.pauseVideo();
-    } else {
-      player.playVideo();
-    }
-  });
-
-  prevBtn.addEventListener('click', () => {
-    if (!player) return;
-    player.previousVideo();
-    window.setTimeout(syncMeta, 500);
-  });
-
-  nextBtn.addEventListener('click', () => {
-    if (!player) return;
-    player.nextVideo();
-    window.setTimeout(syncMeta, 500);
-  });
-
-  // Seek: start/end events to avoid fighting with the progress loop
-  progressEl.addEventListener('mousedown',  () => { seekingFromUser = true;  });
-  progressEl.addEventListener('touchstart', () => { seekingFromUser = true;  }, { passive: true });
-
-  progressEl.addEventListener('input', () => {
-    const pct = Number(progressEl.value);
-    progressEl.style.setProperty('--fill', `${pct}%`);
-    // Show live time while dragging
-    if (player) {
-      const dur = player.getDuration() ?? 0;
-      timeCur!.textContent = formatTime((pct / 100) * dur);
-    }
-  });
-
-  progressEl.addEventListener('change', () => {
-    if (!player) { seekingFromUser = false; return; }
-    const dur = player.getDuration() ?? 0;
-    const pct = Number(progressEl.value);
-    player.seekTo((pct / 100) * dur, true);
-    seekingFromUser = false;
-  });
-
-  // ── Create YT Player ────────────────────────────────────────────────────────
-
-  void loadYouTubeAPI().then(() => {
-    if (!window.YT?.Player) { console.error('[music] YT API not available'); return; }
-
-    player = new window.YT.Player(playerDiv, {
-      width:  1,
-      height: 1,
-      playerVars: {
-        listType:   'playlist',
-        list:        PLAYLIST_ID,
-        autoplay:    1,
-        controls:    0,
-        disablekb:   1,
-        fs:          0,
-        rel:         0,
-        origin:      window.location.origin,
-        enablejsapi: 1,
-      },
-      events: {
-        onReady(e) {
-          player = e.target;
-          player.playVideo();
-          syncMeta();
-          clearProgress();
-        },
-
-        onStateChange(e) {
-          const ps = window.YT!.PlayerState;
-          switch (e.data) {
-            case ps.PLAYING:
-              setState({ isPlaying: true });
-              setPlayIcon(true);
-              startProgressLoop();
-              syncMeta();
-              break;
-
-            case ps.PAUSED:
-            case ps.ENDED:
-              setState({ isPlaying: false });
-              setPlayIcon(false);
-              if (e.data === ps.ENDED) stopProgressLoop();
-              break;
-
-            case ps.BUFFERING:
-              break;
-
-            default:
-              break;
-          }
-        },
-
-        onError(e) {
-          console.warn('[music] YT player error code', e.data);
-          if (e.data === 101 || e.data === 150) {
-            player?.nextVideo();
-          }
-        },
-      },
+  const canPlay = () => !document.hidden && state.activeSection === 'proyectos' && !state.projectListOpen;
+  function start() {
+    if (!canPlay()) return;
+    void audio.play().catch(error => {
+      if (error.name !== 'AbortError') status.textContent = t('No se pudo reproducir el archivo');
     });
-  });
+  }
+  function select(track: number, resume: boolean) {
+    audio.pause();
+    if (source) URL.revokeObjectURL(source);
+    index = (track + queue.length) % queue.length;
+    source = URL.createObjectURL(queue[index]);
+    audio.src = source;
+    title.title = title.textContent = queue[index].name;
+    status.textContent = `${index + 1} / ${queue.length}`;
+    updateTime();
+    if (resume) start();
+  }
+  pick.onclick = () => files.click();
+  files.onchange = () => {
+    if (!files.files?.length) return;
+    queue = Array.from(files.files);
+    files.value = '';
+    panel.querySelector<HTMLElement>('.local-controls')!.hidden = false;
+    prev.disabled = next.disabled = queue.length < 2;
+    select(0, false);
+    if (window.matchMedia("(max-width: 820px)").matches) {
+      panel.scrollIntoView({ block: "center" });
+    }
+  };
+  prev.onclick = () => select(index - 1, !audio.paused);
+  next.onclick = () => select(index + 1, !audio.paused);
+  play.onclick = () => audio.paused ? start() : audio.pause();
+  audio.onended = () => { if (index + 1 < queue.length) select(index + 1, true); };
+  audio.onerror = () => { status.textContent = t('No se pudo reproducir el archivo'); };
+  function sync() {
+    if (!canPlay()) audio.pause();
+    const playing = !audio.paused;
+    play.innerHTML = icon(playing ? 'pause' : 'play');
+    play.setAttribute('aria-label', playing ? t('Pausar música') : t('Reproducir música'));
+    if (state.isPlaying !== playing) setState({ isPlaying: playing });
+  }
+  audio.onplay = audio.onpause = sync;
+  const pauseIfHidden = () => { if (!canPlay()) audio.pause(); };
+  subscribe(pauseIfHidden);
+  document.addEventListener('visibilitychange', pauseIfHidden);
+  window.addEventListener('pagehide', () => audio.pause());
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) audio.pause();
+  }).observe(panel);
 }

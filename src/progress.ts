@@ -9,7 +9,7 @@ export const getMissionProgress = (): MissionProgress[] => {
   const avatarChanged   = state.selectedAvatar > 0;
   const careerVisited   = state.visitedSections.has('carrera');
   const misionesVisited = state.visitedSections.has('misiones');
-  const musicPlaying    = state.isPlaying;
+  const explored = Math.min(state.exploredProjects.size, 3);
   const allSections     = state.visitedSections.size >= 4;
   const repoClicked     = state.repoClicked;
   const demoClicked     = state.demoClicked;
@@ -69,7 +69,7 @@ export const getMissionProgress = (): MissionProgress[] => {
       'demo-click',
       t('Fase 1 · Reconocimiento'),
       t('Ver la demo en vivo de un proyecto'),
-      t('Cambia a la pestaña "Demo" y haz clic en "Ver Demo" para explorar un proyecto desplegado en producción.'),
+      t('Seleccioná Logic Explorer y abrí su demo interactiva.'),
       t('Ver demo'),
       'proyectos',
       demoClicked ? 100 : 20,
@@ -121,14 +121,14 @@ export const getMissionProgress = (): MissionProgress[] => {
       '+1,000 XP',
     ),
     make(
-      'music',
-      t('Fase 4 · Ambiente'),
-      t('Reproducir la música del lobby'),
-      t('Activa el reproductor integrado y deja que la playlist ambie tu experiencia.'),
-      t('Ir al lobby'),
+      'explore-projects',
+      t('Fase 4 · Exploración'),
+      t('Explora tres proyectos'),
+      t('Seleccioná tres tarjetas distintas de la lista de proyectos.'),
+      t('Explorar proyectos'),
       'proyectos',
-      musicPlaying ? 100 : 20,
-      musicPlaying ? t('Playlist activa') : t('Silencio'),
+      Math.round(explored / 3 * 100),
+      `${explored}/3 ${t('Proyectos')}`,
       '+1,000 XP',
     ),
     make(

@@ -85,7 +85,7 @@ export function closeList() {
 
 const selectProject = (index: number) => {
   const sel = Math.max(0, Math.min(projects.length - 1, index));
-  setState({ selectedProject: sel });
+  setState({ selectedProject: sel, exploredProjects: new Set(state.exploredProjects).add(sel) });
   if (mobile.matches) document.getElementById('proyectos')?.scrollTo(0, 0);
   closeList();
   updateProjectDetails();

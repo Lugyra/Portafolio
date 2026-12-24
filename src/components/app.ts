@@ -67,7 +67,7 @@ export const renderApp = (root: HTMLElement) => {
     try { localStorage.setItem(languageKey, code); } catch { /* Use URL preference. */ }
     history.replaceState({ section: state.activeSection, project: state.selectedProject,
       tab: state.projectTab, avatar: state.selectedAvatar,
-      visited: state.visitedSections, missions: state.completedMissions,
+      explored: state.exploredProjects, visited: state.visitedSections, missions: state.completedMissions,
       panels: state.profilePanels, repoClicked: state.repoClicked, demoClicked: state.demoClicked }, '', url);
     location.reload();
   });

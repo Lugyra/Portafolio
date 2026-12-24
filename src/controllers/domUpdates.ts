@@ -236,14 +236,15 @@ export const bindProjectLinkTracking = () => {
     );
     if (!link) return;
 
-    const hasRepo   = Boolean(projects[state.selectedProject]?.url);
-    const hasDemo   = Boolean(projects[state.selectedProject]?.demo);
+    const project = projects[state.selectedProject];
+    const hasRepo   = Boolean(project.url);
+    const hasDemo   = Boolean(project.demo);
     const activeTab: 'repo' | 'demo' =
       state.projectTab === 'repo' && hasRepo ? 'repo' :
       state.projectTab === 'demo' && hasDemo ? 'demo' :
       hasRepo ? 'repo' : 'demo';
 
-    if (activeTab === 'demo' && !state.demoClicked) {
+    if (activeTab === 'demo' && project.interactiveDemo && !state.demoClicked) {
       setState({ demoClicked: true });
       updateSeasonProgress();
     } else if (activeTab === 'repo' && !state.repoClicked) {

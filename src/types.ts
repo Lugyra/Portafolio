@@ -8,14 +8,8 @@ export type Project = {
   reward: string;
   url?: string;
   demo?: string;
+  interactiveDemo?: boolean;
   preview: string;
-};
-
-export type MusicTrack = {
-  title: string;
-  artist: string;
-  videoId: string;
-  duration: number;
 };
 
 export type AvatarFact = {
@@ -63,12 +57,10 @@ export type ProfilePanel = 'none' | 'facts' | 'tech';
 export type AppState = {
   activeSection: SectionId;
   selectedProject: number;
+  exploredProjects: Set<number>;
   selectedAvatar: number;
   visitedSections: Set<SectionId>;
-  currentTrack: number;
   isPlaying: boolean;
-  isMuted: boolean;
-  volume: number;
   projectListOpen: boolean;
   projectRowsVisible?: number;
   profilePanels: Record<number, ProfilePanel>;

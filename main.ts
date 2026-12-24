@@ -23,6 +23,7 @@ const saved = history.state;
 if (saved?.section && navItems.some(item => item.id === saved.section)) {
   state.activeSection = saved.section;
   state.visitedSections = saved.visited;
+  if (saved.explored instanceof Set) state.exploredProjects = saved.explored;
   state.completedMissions = saved.missions;
   state.profilePanels = saved.panels;
   state.repoClicked = saved.repoClicked;

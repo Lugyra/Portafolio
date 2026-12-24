@@ -51,6 +51,7 @@ export const projects: Project[] = [
     reward: '15K PE',
     url: 'https://github.com/MarceloDetlefsen/proy3-logica',
     demo: 'https://marcelodetlefsen.github.io/proy3-logica/',
+    interactiveDemo: true,
     preview: './assets/Projects/logic.png',
   },
   {
