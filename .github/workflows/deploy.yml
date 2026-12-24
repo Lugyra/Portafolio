@@ -5,6 +5,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: '32 9 * * *'
 
 permissions:
   contents: read
@@ -32,7 +34,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bun scripts/github-snapshot.ts
+        run: python3 scripts/github_snapshot.py
 
       - name: Build
         run: bun run build

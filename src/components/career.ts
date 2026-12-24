@@ -2,6 +2,8 @@ import { t } from '../i18n';
 import { state } from '../state';
 import { screenClass } from '../utils';
 
+import { academicYear, elapsed } from '../academic';
+
 export const CareerScreen = () => `
   <section id="carrera" data-section="carrera" class="${screenClass('carrera', state.activeSection, 'career-screen')}">
     <div class="career-layout">
@@ -32,7 +34,7 @@ export const CareerScreen = () => `
               <span class="timeline-year">${t("2024 – Actualidad")}</span>
               <h3>${t("Ingeniería en Ciencias de la Computación y TI")}</h3>
               <p class="timeline-school">Universidad del Valle de Guatemala</p>
-              <p>${t("Tercer año en curso. Sistemas Web, Bases de Datos, Algoritmos, Programación Móvil y más de 10 proyectos entregados.")}</p>
+              <p>${t("Sistemas web, bases de datos, algoritmos, gráficas por computadora e inteligencia artificial.")}</p>
             </div>
           </div>
 
@@ -49,9 +51,9 @@ export const CareerScreen = () => `
 
         <!-- Progreso de temporada -->
         <div class="season-track">
-          <div class="meter"><i style="width: 65%"></i></div>
-          <span>${t("Progreso académico")}</span>
-          <strong>${t("3er Año — 65% completado")}</strong>
+          <div class="meter"><i style="width: ${elapsed}%"></i></div>
+          <span>${t("Tiempo transcurrido · plan 2024–2028")}</span>
+          <strong>${elapsed}%</strong>
         </div>
 
         <!-- Etiquetas del tech stack -->
@@ -77,7 +79,7 @@ export const CareerScreen = () => `
           </div>
         </div>
 
-        <!-- Estadísticas de GitHub en vivo -->
+        <!-- Estadísticas públicas de GitHub -->
         <div class="gh-stats-panel" data-github-stats aria-label="${t("Estadísticas de GitHub")}">
           <div class="gh-stats-header">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" width="18" height="18">
@@ -91,15 +93,15 @@ export const CareerScreen = () => `
           <div class="gh-counters">
             <div class="gh-counter">
               <strong data-gh-repos>—</strong>
-              <small>${t("Públicos")}</small>
+              <small>${t("Repos públicos")}</small>
             </div>
             <div class="gh-counter">
-              <strong data-gh-forks>—</strong>
-              <small>Forks</small>
+              <strong data-gh-orgs>—</strong>
+              <small>Orgs</small>
             </div>
             <div class="gh-counter">
               <strong data-gh-stars>—</strong>
-              <small>Stars</small>
+              <small>${t("Mis estrellas")}</small>
             </div>
             <div class="gh-counter">
               <strong data-gh-followers>—</strong>
@@ -107,9 +109,23 @@ export const CareerScreen = () => `
             </div>
           </div>
 
-          <!-- Desglose por lenguaje -->
+          <div class="gh-summary">
+            <p data-scope></p>
+            <details>
+              <summary>${t("Repositorios de organizaciones")}</summary>
+              <ul data-org-list></ul>
+            </details>
+            <a href="https://github.com/Lugyra#contribution-activity" target="_blank" rel="noreferrer">
+              <b data-contributions></b> ${t("contribuciones en los últimos 12 meses")} ↗
+            </a>
+          </div>
           <div class="gh-langs-wrap">
-            <p class="eyebrow" style="margin-bottom:0.6rem">${t("Lenguaje principal por repositorio · sin forks")}</p>
+            <div class="gh-modes" role="group" aria-label="${t("Lenguajes")}">
+              <button data-metric="repos">${t("Todos los lenguajes")}</button>
+              <button data-metric="primary">${t("Principal")}</button>
+              <button data-metric="commits">Commits</button>
+            </div>
+            <p class="gh-note" data-gh-note></p>
             <div class="gh-langs" data-gh-langs>
               <div class="gh-loading">${t("Cargando estadísticas…")}</div>
             </div>
@@ -128,7 +144,7 @@ export const CareerScreen = () => `
         <strong>Developer in Progress</strong>
         <div class="career-stats">
           <span><small>${t("Universidad")}</small><b>UVG</b></span>
-          <span><small>${t("Año")}</small><b>${t("3ro")}</b></span>
+          <span><small>${t("Ciclo estimado")}</small><b>${academicYear}/5</b></span>
           <span><small>XP</small><b>15.2K</b></span>
         </div>
         <div class="career-meta">

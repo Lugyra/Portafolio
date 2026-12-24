@@ -150,6 +150,15 @@ export const updateSeasonProgress = () => {
 
 export const updateProjectDetails = () => {
   const project   = projects[state.selectedProject];
+  const scene = document.querySelector<HTMLImageElement>('.project-scene')!;
+  const zoom = document.querySelector<HTMLButtonElement>('.project-zoom')!;
+  const hasImage = !project.preview.endsWith('/github.png');
+  zoom.hidden = !hasImage;
+  if (scene.getAttribute('src') !== project.preview) {
+    scene.src = project.preview;
+    scene.dataset.kind = !hasImage ? 'none' :
+      project.category === 'graphics' || project.category === 'games' ? 'game' : 'app';
+  }
   const hasRepo   = Boolean(project.url);
   const hasDemo   = Boolean(project.demo);
   const activeTab: 'repo' | 'demo' =

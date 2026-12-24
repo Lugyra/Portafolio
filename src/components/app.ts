@@ -86,6 +86,15 @@ export const renderApp = (root: HTMLElement) => {
   footer.innerHTML = `
     <footer class="footer-bar">
       <a href="https://github.com/Lugyra" target="_blank" rel="noreferrer">GitHub</a>
+      <select class="project-filter" aria-label="${t('Filtrar proyectos')}">
+        <option value="">${t('Todos')} · ${projects.length}</option>
+        <option value="graphics">${t('Gráficas')}</option>
+        <option value="games">${t('Videojuegos')}</option>
+        <option value="web">Web</option>
+        <option value="mobile">${t('Móvil')}</option>
+        <option value="algorithms">${t('Algoritmos')}</option>
+        <option value="ai">${t('IA')}</option>
+      </select>
       <button data-mobile-projects aria-controls="project-list" aria-expanded="false">
         ${t('Ver proyectos')} · ${projects.length}
       </button>

@@ -1,6 +1,6 @@
 Desde pequeño, los videojuegos despertaron mi interés por la tecnología y la creatividad digital. Mi camino en la computación comenzó en el bachillerato, cuando elegí la orientación en computación y descubrí que disfrutaba construir cosas con tecnología. Esa experiencia me llevó a estudiar Ingeniería en Ciencias de la Computación y Tecnologías de la Información.
 
-Actualmente curso mi tercer año universitario y disfruto crear proyectos web y experiencias interactivas que combinan diseño, funcionalidad y creatividad. Me gusta aprender nuevas tecnologías, resolver problemas y convertir ideas en productos reales. Una de mis fortalezas es aprender y adaptarme rápidamente a nuevas herramientas y conceptos.
+Estudio en la Universidad del Valle de Guatemala y disfruto crear proyectos web y experiencias interactivas que combinan diseño, funcionalidad y creatividad. Me gusta aprender nuevas tecnologías, resolver problemas y convertir ideas en productos reales. Una de mis fortalezas es aprender y adaptarme rápidamente a nuevas herramientas y conceptos.
 
 Fuera del código, me apasionan los videojuegos competitivos como Fortnite, Dragon Ball Legends y Dragon Ball FighterZ, además del fútbol y la cultura pop coreana. Soy aficionado del Real Madrid y sigo grupos y artistas como BLACKPINK, BABYMONSTER, ITZY, ILLIT, Hearts2Hearts, MEOVV y NewJeans.
 

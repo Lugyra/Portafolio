@@ -22,6 +22,35 @@ export const language = preferredLanguage() ?? detectLanguage(
 );
 
 const english: Record<string, string> = {
+  "Todos": "All",
+  "Gráficas": "Graphics",
+  "Videojuegos": "Games",
+  "Móvil": "Mobile",
+  "Algoritmos": "Algorithms",
+  "IA": "AI",
+  "Filtrar proyectos": "Filter projects",
+  "Ampliar imagen": "Enlarge image",
+  "Volver al lobby": "Back to lobby",
+  "Descargar CV": "Download CV",
+  "Contactar": "Contact",
+  "Tiempo transcurrido · plan 2024–2028": "Time elapsed · 2024–2028 plan",
+  "Ciclo estimado": "Est. year",
+  "Sistemas web, bases de datos, algoritmos, gráficas por computadora e inteligencia artificial.": "Web systems, databases, algorithms, computer graphics and AI.",
+  "Repos públicos": "Public repos",
+  "Organizaciones": "Organizations",
+  "Repositorios de organizaciones": "Organization repositories",
+  "propios": "owned",
+  "de organizaciones": "in organizations",
+  "de colaboradores": "with collaborators",
+  "contribuciones en los últimos 12 meses": "contributions in the last 12 months",
+  "Todos los lenguajes": "All languages",
+  "Principal": "Primary",
+  "Repositorios que usan cada lenguaje. Un proyecto puede contar en varias filas.": "Repositories using each language. One project may count in several rows.",
+  "Repositorios por lenguaje principal. Sin clasificar": "Repositories by primary language. Unclassified",
+  "Mis commits por lenguaje principal del repositorio, independientemente del archivo modificado.": "My commits by primary repository language, regardless of the file changed.",
+  "Cómo se cuentan": "How we count",
+  "Lenguajes": "Languages",
+  "Mis estrellas": "My stars",
   "Sobre mí": "Who I Am",
   "Captura": "Screenshot",
   "Ver captura": "View screenshot",
@@ -212,7 +241,7 @@ const english: Record<string, string> = {
   "Avatar de": "Avatar of",
   "secciones": "sections",
   "Nacido de la unión entre dos grandes influencias de mi historia: Bolt, mi perro y compañero de aventuras, y Willyrex, uno de los creadores de contenido que más marcaron mi infancia gamer. Así nació Boltrex, un alter ego digital que me ha acompañado desde 2017, cuando descubrí Fortnite y adopté este nombre como mi identidad en línea.\n\nSu apariencia combina la lealtad y energía de Bolt con el icónico traje de dinosaurio inspirado en Rex, una de mis skins favoritas de Fortnite. Con el paso de los años, Boltrex se convirtió en mucho más que un simple nombre de usuario: pasó a representar mi identidad dentro de videojuegos, comunidades y proyectos personales.\n\nCuando no está explorando nuevos mundos digitales, puede encontrarse compitiendo en Fortnite, perfeccionando estrategias en Dragon Ball Legends. Más que un personaje, Boltrex representa curiosidad, perseverancia y la pasión por aprender, valores que también guían mi camino como estudiante de Computer Science y desarrollador en formación.": "Born from two major influences in my life: Bolt, my dog and adventure companion, and Willyrex, one of the content creators who shaped my childhood as a gamer. That is how Boltrex came to life: a digital alter ego that has been with me since 2017, when I discovered Fortnite and adopted this name as my online identity.\n\nHis appearance combines Bolt’s loyalty and energy with the iconic dinosaur outfit inspired by Rex, one of my favorite Fortnite skins. Over the years, Boltrex became much more than a username: he came to represent my identity in video games, communities, and personal projects.\n\nWhen he is not exploring new digital worlds, you can find him competing in Fortnite or refining strategies in Dragon Ball Legends. More than a character, Boltrex represents curiosity, perseverance, and a passion for learning, values that also guide my journey as a Computer Science student and aspiring developer.",
-  "Desde pequeño, los videojuegos despertaron mi interés por la tecnología y la creatividad digital. Mi camino en la computación comenzó en el bachillerato, cuando elegí la orientación en computación y descubrí que disfrutaba construir cosas con tecnología. Esa experiencia me llevó a estudiar Ingeniería en Ciencias de la Computación y Tecnologías de la Información.\n\nActualmente curso mi tercer año universitario y disfruto crear proyectos web y experiencias interactivas que combinan diseño, funcionalidad y creatividad. Me gusta aprender nuevas tecnologías, resolver problemas y convertir ideas en productos reales. Una de mis fortalezas es aprender y adaptarme rápidamente a nuevas herramientas y conceptos.\n\nFuera del código, me apasionan los videojuegos competitivos como Fortnite, Dragon Ball Legends y Dragon Ball FighterZ, además del fútbol y la cultura pop coreana. Soy aficionado del Real Madrid y sigo grupos y artistas como BLACKPINK, BABYMONSTER, ITZY, ILLIT, Hearts2Hearts, MEOVV y NewJeans.\n\nMi objetivo es desarrollar experiencias digitales que inspiren a otros de la misma forma en que los videojuegos me inspiraron a mí. Aspiro a vivir en Europa o Corea del Sur y, algún día, formar parte de equipos como Epic Games para crear productos que lleguen a millones de personas.": "Video games sparked my interest in technology and digital creativity from an early age. My journey into computing began in high school, when I chose a computing specialization and discovered that I enjoyed building things with technology. That experience led me to study Computer Science and Information Technology Engineering.\n\nI am currently in my third year of university and enjoy creating web projects and interactive experiences that combine design, functionality, and creativity. I like learning new technologies, solving problems, and turning ideas into real products. One of my strengths is learning and adapting quickly to new tools and concepts.\n\nOutside of coding, I am passionate about competitive games such as Fortnite, Dragon Ball Legends, and Dragon Ball FighterZ, as well as football and Korean pop culture. I support Real Madrid and follow groups and artists such as BLACKPINK, BABYMONSTER, ITZY, ILLIT, Hearts2Hearts, MEOVV, and NewJeans.\n\nMy goal is to develop digital experiences that inspire others the way video games inspired me. I hope to live in Europe or South Korea and someday join teams like Epic Games to create products that reach millions of people."
+  "Desde pequeño, los videojuegos despertaron mi interés por la tecnología y la creatividad digital. Mi camino en la computación comenzó en el bachillerato, cuando elegí la orientación en computación y descubrí que disfrutaba construir cosas con tecnología. Esa experiencia me llevó a estudiar Ingeniería en Ciencias de la Computación y Tecnologías de la Información.\n\nEstudio en la Universidad del Valle de Guatemala y disfruto crear proyectos web y experiencias interactivas que combinan diseño, funcionalidad y creatividad. Me gusta aprender nuevas tecnologías, resolver problemas y convertir ideas en productos reales. Una de mis fortalezas es aprender y adaptarme rápidamente a nuevas herramientas y conceptos.\n\nFuera del código, me apasionan los videojuegos competitivos como Fortnite, Dragon Ball Legends y Dragon Ball FighterZ, además del fútbol y la cultura pop coreana. Soy aficionado del Real Madrid y sigo grupos y artistas como BLACKPINK, BABYMONSTER, ITZY, ILLIT, Hearts2Hearts, MEOVV y NewJeans.\n\nMi objetivo es desarrollar experiencias digitales que inspiren a otros de la misma forma en que los videojuegos me inspiraron a mí. Aspiro a vivir en Europa o Corea del Sur y, algún día, formar parte de equipos como Epic Games para crear productos que lleguen a millones de personas.": "Video games sparked my interest in technology and digital creativity from an early age. My journey into computing began in high school, when I chose a computing specialization and discovered that I enjoyed building things with technology. That experience led me to study Computer Science and Information Technology Engineering.\n\nI study at Universidad del Valle de Guatemala and enjoy creating web projects and interactive experiences that combine design, functionality, and creativity. I like learning new technologies, solving problems, and turning ideas into real products. One of my strengths is learning and adapting quickly to new tools and concepts.\n\nOutside of coding, I am passionate about competitive games such as Fortnite, Dragon Ball Legends, and Dragon Ball FighterZ, as well as football and Korean pop culture. I support Real Madrid and follow groups and artists such as BLACKPINK, BABYMONSTER, ITZY, ILLIT, Hearts2Hearts, MEOVV, and NewJeans.\n\nMy goal is to develop digital experiences that inspire others the way video games inspired me. I hope to live in Europe or South Korea and someday join teams like Epic Games to create products that reach millions of people."
 };
 
 export function t(text: string): string {

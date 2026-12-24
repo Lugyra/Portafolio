@@ -1,14 +1,128 @@
 {
+  "contributions": 1488,
   "date": "2026-12-23",
-  "repos": 22,
-  "forks": 2,
-  "stars": 4,
   "followers": 6,
   "languages": {
-    "Java": 16,
-    "CSS": 1,
-    "Haskell": 1,
-    "Python": 1,
-    "TypeScript": 1
-  }
+    "CSS": {
+      "color": "#663399",
+      "commits": 36,
+      "primary": 1,
+      "repos": 11
+    },
+    "Dockerfile": {
+      "color": "#384d54",
+      "commits": 0,
+      "primary": 0,
+      "repos": 5
+    },
+    "Go": {
+      "color": "#00ADD8",
+      "commits": 38,
+      "primary": 3,
+      "repos": 5
+    },
+    "HTML": {
+      "color": "#e34c26",
+      "commits": 4,
+      "primary": 1,
+      "repos": 11
+    },
+    "Haskell": {
+      "color": "#5e5086",
+      "commits": 8,
+      "primary": 1,
+      "repos": 1
+    },
+    "Java": {
+      "color": "#b07219",
+      "commits": 835,
+      "primary": 19,
+      "repos": 19
+    },
+    "JavaScript": {
+      "color": "#f1e05a",
+      "commits": 24,
+      "primary": 3,
+      "repos": 14
+    },
+    "Jupyter Notebook": {
+      "color": "#DA5B0B",
+      "commits": 10,
+      "primary": 4,
+      "repos": 4
+    },
+    "Kotlin": {
+      "color": "#A97BFF",
+      "commits": 85,
+      "primary": 12,
+      "repos": 12
+    },
+    "Makefile": {
+      "color": "#427819",
+      "commits": 0,
+      "primary": 0,
+      "repos": 1
+    },
+    "Mermaid": {
+      "color": "#ff3670",
+      "commits": 0,
+      "primary": 0,
+      "repos": 4
+    },
+    "PHP": {
+      "color": "#4F5D95",
+      "commits": 7,
+      "primary": 1,
+      "repos": 1
+    },
+    "PLpgSQL": {
+      "color": "#336790",
+      "commits": 0,
+      "primary": 0,
+      "repos": 1
+    },
+    "Python": {
+      "color": "#3572A5",
+      "commits": 147,
+      "primary": 10,
+      "repos": 11
+    },
+    "Rust": {
+      "color": "#dea584",
+      "commits": 270,
+      "primary": 8,
+      "repos": 8
+    },
+    "Shell": {
+      "color": "#89e051",
+      "commits": 0,
+      "primary": 0,
+      "repos": 3
+    },
+    "TypeScript": {
+      "color": "#3178c6",
+      "commits": 340,
+      "primary": 10,
+      "repos": 11
+    },
+    "Vue": {
+      "color": "#41b883",
+      "commits": 105,
+      "primary": 1,
+      "repos": 2
+    }
+  },
+  "orgs": {
+    "AI-Engineering-Creativity-2026": 4,
+    "Base-de-Datos-1-2026": 2,
+    "Graficas-por-Computadora-2026": 8,
+    "Programacion-de-Plataformas-Mobiles": 12,
+    "Sistemas-y-Tecnologias-Web-1-2026": 7,
+    "Teoria-de-Probabilidades": 2,
+    "TimeHoppers": 1,
+    "doki-theme": 1
+  },
+  "own": 22,
+  "repos": 77,
+  "stars": 4
 }

@@ -1,23 +1,5 @@
 import { t } from '../i18n';
-import { loadStats } from './githubData';
-import snapshot from './githubSnapshot.json';
-
-const LANG_COLORS: Record<string, string> = {
-  Java:             '#b07219',
-  TypeScript:       '#3178c6',
-  Kotlin:           '#7f52ff',
-  JavaScript:       '#f1e05a',
-  Python:           '#3572a5',
-  Go:               '#00add8',
-  HTML:             '#e34c26',
-  CSS:              '#563d7c',
-  Dart:             '#00b4ab',
-  Swift:            '#f05138',
-  Shell:            '#89e051',
-  'C++':            '#f34b7d',
-  C:                '#555555',
-  Ruby:             '#701516',
-};
+import stats from './githubSnapshot.json';
 
 function animateCount(el: HTMLElement, target: number, duration = 900) {
   const start = performance.now();
@@ -30,49 +12,53 @@ function animateCount(el: HTMLElement, target: number, duration = 900) {
   requestAnimationFrame(tick);
 }
 
-export async function initGithubStats(): Promise<void> {
-  const container = document.querySelector<HTMLElement>('[data-github-stats]');
-  if (!container) return;
-  const badge = container.querySelector<HTMLElement>('.gh-live-badge')!;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
-  let stats: Awaited<ReturnType<typeof loadStats>>;
-  try {
-    stats = await loadStats(async path => {
-      const res = await fetch(`https://api.github.com/${path}`, { signal: controller.signal });
-      if (!res.ok) throw new Error(String(res.status));
-      return res.json();
-    });
-    badge.textContent = t('En vivo');
-    badge.classList.add('is-live');
-  } catch {
-    stats = snapshot;
-    badge.textContent = stats.date;
-    badge.title = t('Datos guardados');
-  } finally {
-    clearTimeout(timeout);
+type Metric = 'repos' | 'primary' | 'commits';
+
+export function initGithubStats() {
+  const panel = document.querySelector<HTMLElement>('[data-github-stats]')!;
+  const el = (selector: string) => panel.querySelector<HTMLElement>(selector)!;
+  el('.gh-live-badge').textContent = stats.date;
+  const orgs = Object.entries(stats.orgs);
+  const orgTotal = orgs.reduce((n, [, count]) => n + count, 0);
+  const others = stats.repos - stats.own - orgTotal;
+  el('[data-scope]').textContent = `${stats.own} ${t('propios')} · ${orgTotal} ${t('de organizaciones')} · ${others} ${t('de colaboradores')}`;
+  el('[data-contributions]').textContent = stats.contributions.toLocaleString(document.documentElement.lang);
+  for (const [org, count] of orgs.sort((a,b) => b[1] - a[1])) {
+    const li = document.createElement('li');
+    li.textContent = `${org} · ${count}`;
+    el('[data-org-list]').append(li);
+  }
+  for (const key of ['repos', 'orgs', 'stars', 'followers'] as const) {
+    animateCount(el(`[data-gh-${key}]`), key === 'orgs' ? orgs.length : stats[key]);
   }
 
-  for (const key of ['repos', 'forks', 'stars', 'followers'] as const) {
-    const el = container.querySelector<HTMLElement>(`[data-gh-${key}]`);
-    if (el) animateCount(el, stats[key]);
+  const languages = Object.entries(stats.languages);
+  const missing = stats.repos - languages.reduce((n, [, row]) => n + row.primary, 0);
+  const notes = {
+    repos: t('Repositorios que usan cada lenguaje. Un proyecto puede contar en varias filas.'),
+    primary: t('Repositorios por lenguaje principal. Sin clasificar') + ': ' + missing,
+    commits: t('Mis commits por lenguaje principal del repositorio, independientemente del archivo modificado.'),
+  };
+  const buttons = panel.querySelectorAll<HTMLButtonElement>('[data-metric]');
+  function render(metric: Metric) {
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.metric === metric)));
+    el('[data-gh-note]').textContent = notes[metric];
+    const list = el('[data-gh-langs]');
+    list.replaceChildren();
+    const sorted = languages.filter(([, v]) => v[metric]).sort((a, b) => b[1][metric] - a[1][metric]);
+    for (const [name, data] of sorted) {
+      const row = document.createElement('div');
+      row.className = 'gh-lang-row';
+      row.innerHTML = '<span class="gh-lang-name"></span><div class="gh-lang-bar"><i></i></div><span class="gh-lang-pct"></span>';
+      row.firstElementChild!.textContent = name;
+      row.lastElementChild!.textContent = String(data[metric]);
+      const bar = row.querySelector('i')!;
+      bar.style.width = (100 * data[metric] / sorted[0][1][metric]) + '%';
+      bar.style.background = data.color || '#aeb8c7';
+      list.appendChild(row);
+    }
   }
-  const langs = container.querySelector<HTMLElement>('[data-gh-langs]')!;
-  const sorted = Object.entries(stats.languages).sort((a, b) => b[1] - a[1]);
-  const total = sorted.reduce((sum, [, n]) => sum + n, 0);
-  langs.replaceChildren();
-  if (!total) langs.textContent = t('Sin datos de lenguajes');
-  for (const [lang, n] of sorted.slice(0, 7)) {
-    const pct = Math.round(100 * n / total);
-    const row = document.createElement('div');
-    row.className = 'gh-lang-row';
-    row.innerHTML = '<span class="gh-lang-name"></span><div class="gh-lang-bar"><i></i></div><span class="gh-lang-pct"></span>';
-    row.querySelector('.gh-lang-name')!.textContent = lang;
-    row.querySelector('.gh-lang-pct')!.textContent = pct + '%';
-    const bar = row.querySelector('i')!;
-    bar.style.width = pct + '%';
-    bar.style.background = LANG_COLORS[lang] ?? '#aeb8c7';
-    langs.appendChild(row);
-  }
-  container.classList.add('gh-loaded');
+  buttons.forEach(button => button.addEventListener('click', () => render(button.dataset.metric as Metric)));
+  render('repos');
+  panel.classList.add('gh-loaded');
 }

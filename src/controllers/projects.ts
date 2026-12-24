@@ -6,7 +6,7 @@ import { scrollToTarget } from './navigation';
 const mobile = window.matchMedia('(max-width: 820px)');
 
 function getCardRowHeight(): number {
-  const card = document.querySelector<HTMLElement>('.project-float-card');
+  const card = document.querySelector<HTMLElement>('.project-float-card:not([hidden])');
   if (!card) return 160;
   const style = getComputedStyle(document.querySelector<HTMLElement>('.project-float-list')!);
   const gap = parseFloat(style.gap || style.rowGap || '16');
@@ -110,16 +110,25 @@ export const bindProjects = () => {
 
   const list = document.querySelector<HTMLElement>('[data-project-list]')!;
   const mobileButton = document.querySelector<HTMLElement>('[data-mobile-projects]')!;
+  const filter = document.querySelector<HTMLSelectElement>('.project-filter')!;
+  filter.addEventListener('change', () => {
+    list.querySelectorAll<HTMLElement>('[data-project]').forEach(card => {
+      const project = projects[Number(card.dataset.project)];
+      card.hidden = Boolean(filter.value) && project.category !== filter.value;
+    });
+    list.scrollTop = 0;
+    openRows(mobile.matches ? getTotalRows() : 1);
+  });
   mobileButton.addEventListener('click', () => openRows(getTotalRows()));
   document.addEventListener('pointerdown', event => {
     const target = event.target as Element;
-    if (mobile.matches && rows() && !target.closest('.stage, [data-project-list], [data-mobile-projects]')) closeList();
+    if (mobile.matches && rows() && !target.closest('.stage, [data-project-list], [data-mobile-projects], .project-filter')) closeList();
   });
   window.addEventListener('resize', () => {
     if (rows()) openRows(list.classList.contains('full-open') ? getTotalRows() : rows());
   });
   document.addEventListener('keydown', event => {
-    if (mobile.matches && event.key === 'Escape' && rows()) closeList();
+    if (event.key === 'Escape' && rows()) closeList();
   });
 
   // Toggle button
@@ -129,7 +138,7 @@ export const bindProjects = () => {
 
   window.addEventListener('wheel', (e) => {
     if (state.activeSection !== 'proyectos') return;
-    if (mobile.matches || Math.abs(e.deltaY) < THRESHOLD) return;
+    if (mobile.matches || document.querySelector('dialog[open]') || Math.abs(e.deltaY) < THRESHOLD) return;
 
     const r   = rows();
     const max = getTotalRows();
