@@ -24,7 +24,10 @@ export const updateProjectList = () => {
   document.querySelector<HTMLElement>('[data-project-list]')
     ?.classList.toggle('open', state.projectListOpen);
   document.querySelector<HTMLElement>('[data-open-projects]')
-    ?.setAttribute('aria-expanded', String(state.projectListOpen));
+    ?.classList.toggle('active', state.projectListOpen);
+  document.querySelectorAll('[data-open-projects], [data-mobile-projects]').forEach(button => {
+    button.setAttribute('aria-expanded', String(state.projectListOpen));
+  });
 
   // Sincronizar aria-pressed en las tarjetas de proyecto
   document.querySelectorAll<HTMLElement>('[data-project]').forEach((button) => {
@@ -170,7 +173,7 @@ export const updateProjectDetails = () => {
   const [mediaTab, mediaAction] = project.demo === project.preview
     ? project.preview.endsWith('/agents.png')
       ? [t('Diagrama'), t('Ver diagrama')] : [t('Captura'), t('Ver captura')]
-    : /youtu\.be|\.(mp4|webm)$/.test(project.demo ?? '')
+    : /youtu\.be|\.mp4$/.test(project.demo ?? '')
       ? [t('Video'), t('Ver video')] : ['Demo', t('Ver Demo')];
   const mediaLabel = document.querySelector('#project-tab-demo .tab-label');
   if (mediaLabel) mediaLabel.textContent = mediaTab;

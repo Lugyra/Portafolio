@@ -203,5 +203,18 @@ export const LobbyScreen = (): HTMLElement => {
   musicHolder.innerHTML = MusicPlayer();
   Array.from(musicHolder.childNodes).forEach((n) => section.appendChild(n));
 
+  // ── Indicador de scroll ───────────────────────────────────────────────────
+  const scrollBtn = document.createElement('button');
+  scrollBtn.className = `scroll-cue ${state.projectListOpen ? 'active' : ''}`;
+  scrollBtn.type = 'button';
+  scrollBtn.setAttribute('data-open-projects', '');
+  scrollBtn.setAttribute('aria-controls', 'project-list');
+  scrollBtn.setAttribute('aria-expanded', 'false');
+  const spanScroll = document.createElement('span');
+  spanScroll.textContent = t('Scroll para ver proyectos');
+  scrollBtn.appendChild(spanScroll);
+  scrollBtn.appendChild(document.createElement('i'));
+  section.appendChild(scrollBtn);
+
   return section;
 };

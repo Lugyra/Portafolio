@@ -10,6 +10,7 @@ export const state: AppState = {
   isMuted: false,
   volume: 72,
   projectListOpen: false,
+  projectRowsVisible: 0,
   profilePanels: {} as Record<number, ProfilePanel>,
   completedMissions: new Set<string>(),
   projectTab: 'repo',

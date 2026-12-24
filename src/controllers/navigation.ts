@@ -2,7 +2,7 @@ import { navItems } from '../data';
 import { state, setState } from '../state';
 import type { SectionId } from '../types';
 import { updateNav, updateProjectList, updateSeasonProgress, updateVisibleScreens } from './domUpdates';
-import { closeList } from './projects';
+import { closeList, openRows } from './projects';
 
 const isSectionId = (target: string): target is SectionId =>
   navItems.some((item) => item.id === target);
@@ -39,7 +39,7 @@ export const bindNavigation = () => {
     scrollToTarget(target);
 
     if (button.dataset.scroll === 'proyectos') {
-      setState({ projectListOpen: true });
+      openRows(1);
       updateProjectList();
       updateSeasonProgress();
     }

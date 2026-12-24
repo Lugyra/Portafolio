@@ -32,7 +32,7 @@ export const CareerScreen = () => `
               <span class="timeline-year">${t("2024 – Actualidad")}</span>
               <h3>${t("Ingeniería en Ciencias de la Computación y TI")}</h3>
               <p class="timeline-school">Universidad del Valle de Guatemala</p>
-              <p>${t("Proyectos en sistemas web, bases de datos, algoritmos, programación móvil, gráficas por computadora e inteligencia artificial.")}</p>
+              <p>${t("Tercer año en curso. Sistemas Web, Bases de Datos, Algoritmos, Programación Móvil y más de 10 proyectos entregados.")}</p>
             </div>
           </div>
 
