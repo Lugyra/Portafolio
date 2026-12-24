@@ -6,7 +6,7 @@ export const getMissionProgress = (): MissionProgress[] => {
   const projectOpened   = state.projectListOpen || state.selectedProject > 0;
   const projectSwitched = state.selectedProject > 0;
   const profileVisited  = state.visitedSections.has('who-i-am');
-  const avatarChanged   = state.selectedAvatar > 0;
+  const avatarChanged   = state.selectedAvatar !== 1 || state.completedMissions.has("avatar");
   const careerVisited   = state.visitedSections.has('carrera');
   const misionesVisited = state.visitedSections.has('misiones');
   const musicPlaying    = state.isPlaying;
@@ -79,7 +79,7 @@ export const getMissionProgress = (): MissionProgress[] => {
     make(
       'who',
       t('Fase 2 · Identidad'),
-      t('Leer Who I Am'),
+      t('Leer Sobre mí'),
       t('Visita la sección de perfil para conocer al desarrollador detrás del portafolio.'),
       t('Ver perfil'),
       'who-i-am',
@@ -91,11 +91,11 @@ export const getMissionProgress = (): MissionProgress[] => {
       'avatar',
       t('Fase 2 · Identidad'),
       t('Cambiar de avatar'),
-      t('Selecciona la skin alterna en la taquilla del portafolio para descubrir al desarrollador real.'),
+      t('Cambia entre Luis Angel y Boltrex en la sección Sobre mí.'),
       t('Ir a skins'),
       'who-i-am',
       avatarChanged ? 100 : 50,
-      avatarChanged ? t('Skin alterna activa') : t('Boltrex activo'),
+      avatarChanged ? t('Avatar cambiado') : t('Sin revisar'),
       '+1,500 XP',
     ),
     make(
@@ -135,7 +135,7 @@ export const getMissionProgress = (): MissionProgress[] => {
       'explorer',
       t('Fase 4 · Maratón'),
       t('Explorador completo'),
-      t('Visita las cuatro secciones del portafolio: Proyectos, Who I Am, Misiones y Carrera.'),
+      t('Visita las cuatro secciones del portafolio: Proyectos, Sobre mí, Misiones y Carrera.'),
       t('Explorar todo'),
       'proyectos',
       allSections ? 100 : Math.round((state.visitedSections.size / 4) * 100),

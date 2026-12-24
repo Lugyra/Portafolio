@@ -6,7 +6,7 @@
   <rect width="320" height="180" fill="#090f25"/>
   <rect width="320" height="180" fill="url(#g)" opacity=".22"/>
   <rect width="320" height="180" fill="url(#dots)"/>
-  <g transform="translate(160 90)" stroke="6eeaff" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(160 90)" stroke="#6eeaff" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round">
     <path d="M0 -40V0H-48V36M0 0H48V36"/><g fill="#162140"><circle cy="-40" r="15"/><circle cx="-48" cy="36" r="15"/><circle cx="48" cy="36" r="15"/></g>
   </g>
 </svg>

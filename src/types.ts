@@ -70,7 +70,6 @@ export type AppState = {
   isMuted: boolean;
   volume: number;
   projectListOpen: boolean;
-  projectRowsVisible?: number;
   profilePanels: Record<number, ProfilePanel>;
   completedMissions: Set<string>;
   projectTab: 'repo' | 'demo';

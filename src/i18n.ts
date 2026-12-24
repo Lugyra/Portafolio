@@ -4,12 +4,37 @@ export function detectLanguage(languages: readonly string[]): 'es' | 'en' {
   return /^en(?:-|$)/i.test(languages[0] ?? '') ? 'en' : 'es';
 }
 
-export const language = detectLanguage(
+export const languageKey = 'victory-grid-language';
+
+function preferredLanguage() {
+  if (typeof window === 'undefined') return;
+  const param = new URLSearchParams(location.search).get('lang');
+  if (param === 'en' || param === 'es') return param;
+  try {
+    const saved = localStorage.getItem(languageKey);
+    if (saved === 'en' || saved === 'es') return saved;
+  } catch { /* Browser storage is optional. */ }
+}
+
+export const language = preferredLanguage() ?? detectLanguage(
   typeof navigator === 'undefined' ? [] :
     navigator.languages?.length ? navigator.languages : [navigator.language],
 );
 
 const english: Record<string, string> = {
+  "Sobre mí": "Who I Am",
+  "Cambia entre Luis Angel y Boltrex en la sección Sobre mí.": "Switch between Luis Angel and Boltrex in Who I Am.",
+  "Avatar cambiado": "Avatar changed",
+  "Idioma": "Language",
+  "Cerrar": "Close",
+  "Un diorama de cubos texturizados. El trazador de rayos calcula la iluminación, las reflexiones y la refracción en la CPU.": "A textured block diorama. The ray tracer computes lighting, reflections and refraction on the CPU.",
+  "Un juego en primera persona que usa raycasting para dar profundidad a paredes texturizadas y representar enemigos con sprites.": "A first-person game that uses raycasting to give textured walls depth and render enemies as sprites.",
+  "Simulación en tiempo real del autómata celular de Conway. Cada célula vive o muere según el número de vecinas activas.": "A real-time simulation of Conway’s cellular automaton. Each cell lives or dies based on the number of live neighbors.",
+  "Compresor y descompresor de archivos que utiliza un árbol de Huffman para asignar códigos más cortos a los símbolos frecuentes.": "A file compressor and decompressor that uses a Huffman tree to assign shorter codes to frequent symbols.",
+  "Conversión bidireccional entre números decimales y hexadecimales en Java.": "A Java tool that converts numbers between decimal and hexadecimal in both directions.",
+  "Asistente de terminal que responde preguntas sobre un evento de paracaidismo usando las preguntas frecuentes como contexto.": "A terminal assistant that answers questions about a skydiving event using its FAQ as context.",
+  "Dos implementaciones del asistente de Parachute permiten comparar la coordinación centralizada y descentralizada de agentes.": "Two versions of the Parachute assistant compare centralized and decentralized agent coordination.",
+  "Un servidor MCP reúne herramientas de preguntas frecuentes, clima y citas. El sistema multiagente se comunica mediante A2A.": "An MCP server brings together FAQ, weather and appointment tools. The agents communicate through A2A.",
   "Programé la navegación de la nave y ajusté el detalle de los planetas según la distancia en un sistema solar renderizado por CPU.": "I built spacecraft navigation and adjusted planetary detail based on distance in a CPU-rendered solar system.",
   "Implementé la vista paso a paso del árbol de evaluación y colaboré en la búsqueda de modelos y contramodelos para fórmulas de primer orden.": "I built the step-by-step evaluation tree and helped search for models and countermodels for first-order formulas.",
   "Para la Asociación de Estudiantes de Química de la UVG trabajé en el catálogo de tesis, los filtros por categoría, la moderación de comentarios y las pruebas de integración.": "For the UVG Chemistry Student Association, I worked on the thesis catalog, category filters, comment moderation and integration tests.",
@@ -144,7 +169,7 @@ const english: Record<string, string> = {
   "Ver demo": "View demo",
   "Demo visitada": "Demo visited",
   "Fase 2 · Identidad": "Phase 2 · Identity",
-  "Leer Who I Am": "Read Who I Am",
+  "Leer Sobre mí": "Read Who I Am",
   "Visita la sección de perfil para conocer al desarrollador detrás del portafolio.": "Visit the profile section to meet the developer behind the portfolio.",
   "Ver perfil": "View profile",
   "Perfil leído": "Profile read",
@@ -173,7 +198,7 @@ const english: Record<string, string> = {
   "Silencio": "Silence",
   "Fase 4 · Maratón": "Phase 4 · Marathon",
   "Explorador completo": "Complete explorer",
-  "Visita las cuatro secciones del portafolio: Proyectos, Who I Am, Misiones y Carrera.": "Visit all four portfolio sections: Projects, Who I Am, Missions, and Career.",
+  "Visita las cuatro secciones del portafolio: Proyectos, Sobre mí, Misiones y Carrera.": "Visit all four portfolio sections: Projects, Who I Am, Missions, and Career.",
   "Explorar todo": "Explore everything",
   "¡Todo explorado!": "Everything explored!",
   "Skin actual:": "Current skin:",

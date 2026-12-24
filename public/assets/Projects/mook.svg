@@ -6,7 +6,7 @@
   <rect width="320" height="180" fill="#090f25"/>
   <rect width="320" height="180" fill="url(#g)" opacity=".22"/>
   <rect width="320" height="180" fill="url(#dots)"/>
-  <g transform="translate(160 90)" stroke="d49aff" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(160 90)" stroke="#d49aff" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round">
     <rect x="-67" y="-46" width="134" height="92" rx="9"/><path d="M-44 -46V46M44 -46V46M-11 -19L20 0L-11 19Z"/>
   </g>
 </svg>

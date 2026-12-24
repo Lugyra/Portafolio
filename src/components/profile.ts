@@ -10,7 +10,7 @@ export const ProfileScreen = () => {
     <section id="who-i-am" data-section="who-i-am" class="${screenClass('who-i-am', state.activeSection, 'profile-screen section-grid')}">
       <div class="panel-title">
         <p class="eyebrow">${t("Taquilla del portafolio")}</p>
-        <h2>Who I Am</h2>
+        <h2>${t("Sobre mí")}</h2>
       </div>
 
       <div class="avatar-slots" aria-label="${t("Selector de personajes")}">

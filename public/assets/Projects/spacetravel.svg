@@ -6,7 +6,7 @@
   <rect width="320" height="180" fill="#090f25"/>
   <rect width="320" height="180" fill="url(#g)" opacity=".22"/>
   <rect width="320" height="180" fill="url(#dots)"/>
-  <g transform="translate(160 90)" stroke="ffad64" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(160 90)" stroke="#ffad64" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round">
     <circle r="42" fill="url(#g)" stroke="none"/><ellipse rx="83" ry="15" transform="rotate(-23)"/><circle cx="62" cy="-50" r="6"/>
   </g>
 </svg>

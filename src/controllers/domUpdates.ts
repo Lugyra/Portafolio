@@ -24,7 +24,7 @@ export const updateProjectList = () => {
   document.querySelector<HTMLElement>('[data-project-list]')
     ?.classList.toggle('open', state.projectListOpen);
   document.querySelector<HTMLElement>('[data-open-projects]')
-    ?.classList.toggle('active', state.projectListOpen);
+    ?.setAttribute('aria-expanded', String(state.projectListOpen));
 
   // Sincronizar aria-pressed en las tarjetas de proyecto
   document.querySelectorAll<HTMLElement>('[data-project]').forEach((button) => {

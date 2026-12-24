@@ -1,4 +1,5 @@
-import { t } from '../i18n';
+import { projects } from "../data";
+import { language, languageKey, t } from '../i18n';
 import { BackgroundLayer, StatusPanel } from './status';
 import { CareerScreen } from './career';
 import { LobbyScreen, ProjectFloatingList } from './lobby';
@@ -42,10 +43,52 @@ export const renderApp = (root: HTMLElement) => {
     }
   });
 
+  const rail = document.createElement('details');
+  rail.className = 'language-rail';
+  rail.innerHTML = `
+    <summary aria-label="${t('Idioma')} · ${language.toUpperCase()}" title="${t('Idioma')}">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>
+      </svg>
+      ${language.toUpperCase()}
+    </summary>
+    ${(['es', 'en'] as const).map(code => `
+      <button lang="${code}" data-lang="${code}" aria-pressed="${language === code}">
+        ${code === 'es' ? 'Español' : 'English'}
+      </button>`).join('')}
+  `;
+  rail.addEventListener('click', event => {
+    const code = (event.target as HTMLElement).closest('button')?.dataset.lang;
+    if (!code) return;
+    rail.open = false;
+    if (code === language) return;
+    const url = new URL(location.href);
+    url.searchParams.set('lang', code);
+    try { localStorage.setItem(languageKey, code); } catch { /* Use URL preference. */ }
+    history.replaceState({ section: state.activeSection, project: state.selectedProject,
+      tab: state.projectTab, avatar: state.selectedAvatar,
+      visited: state.visitedSections, missions: state.completedMissions,
+      panels: state.profilePanels, repoClicked: state.repoClicked, demoClicked: state.demoClicked }, '', url);
+    location.reload();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!rail.contains(event.target as Node)) rail.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && rail.open) {
+      rail.open = false;
+      rail.querySelector('summary')?.focus();
+    }
+  });
+  main.appendChild(rail);
+
   const footer = document.createElement('div');
   footer.innerHTML = `
     <footer class="footer-bar">
       <a href="https://github.com/Lugyra" target="_blank" rel="noreferrer">GitHub</a>
+      <button data-open-projects aria-controls="project-list" aria-expanded="false">
+        <span>${t('Ver proyectos')} · ${projects.length}</span><span>${t('Cerrar')} ×</span>
+      </button>
       <a href="https://www.linkedin.com/in/luis-angel-gir%C3%B3n-ar%C3%A9valo-0b185a321/" target="_blank" rel="noreferrer">LinkedIn</a>
     </footer>
   `;

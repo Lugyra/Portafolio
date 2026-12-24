@@ -25,6 +25,7 @@ export const ProjectFloatingList = (): HTMLElement => {
   const wrapper = document.createElement('div');
   wrapper.className = `project-float-list ${state.projectListOpen ? 'open' : ''}`;
   wrapper.setAttribute('data-project-list', '');
+  wrapper.id = 'project-list';
   wrapper.setAttribute('aria-label', t('Lista flotante de proyectos'));
 
   projects.forEach((item, index) => {
@@ -200,17 +201,6 @@ export const LobbyScreen = (): HTMLElement => {
   const musicHolder = document.createElement('div');
   musicHolder.innerHTML = MusicPlayer();
   Array.from(musicHolder.childNodes).forEach((n) => section.appendChild(n));
-
-  // ── Indicador de scroll ───────────────────────────────────────────────────
-  const scrollBtn = document.createElement('button');
-  scrollBtn.className = `scroll-cue ${state.projectListOpen ? 'active' : ''}`;
-  scrollBtn.type = 'button';
-  scrollBtn.setAttribute('data-open-projects', '');
-  const spanScroll = document.createElement('span');
-  spanScroll.textContent = t('Scroll para ver proyectos');
-  scrollBtn.appendChild(spanScroll);
-  scrollBtn.appendChild(document.createElement('i'));
-  section.appendChild(scrollBtn);
 
   return section;
 };
