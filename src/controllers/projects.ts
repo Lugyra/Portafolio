@@ -38,7 +38,7 @@ export const bindProjects = () => {
     if (state.projectListOpen) reveal(list.classList.contains('full-open') ? projects.length : rows);
   });
   toggle.addEventListener('click', event => {
-    if (state.projectListOpen) return closeList();
+    if (state.projectListOpen) return;
     const keyboard = event.detail === 0;
     reveal(mobile.matches || keyboard ? projects.length : 1);
     if (keyboard) list.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus();
@@ -94,13 +94,17 @@ export const bindProjects = () => {
     const target = event.target as HTMLElement;
     const onStage = target.closest('.stage');
     const onList = list.contains(target);
-    start = state.activeSection === 'proyectos' && (onStage || onList) &&
-      !(onList && list.classList.contains('full-open')) ? event.touches[0]?.clientY : undefined;
+    start = state.activeSection === 'proyectos' && (onStage || (onList && list.scrollTop <= 0))
+      ? event.touches[0]?.clientY : undefined;
   }, { passive: true });
   window.addEventListener('touchend', event => {
     if (start === undefined) return;
     const delta = start - event.changedTouches[0].clientY;
     start = undefined;
+    if (list.classList.contains('full-open')) {
+      if (delta <= -36) closeList();
+      return;
+    }
     if (Math.abs(delta) >= 36) reveal(rows + Math.sign(delta));
   }, { passive: true });
 };

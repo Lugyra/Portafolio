@@ -87,7 +87,7 @@ export const renderApp = (root: HTMLElement) => {
     <footer class="footer-bar">
       <a href="https://github.com/Lugyra" target="_blank" rel="noreferrer">GitHub</a>
       <button data-open-projects aria-controls="project-list" aria-expanded="false">
-        <span><b>${t('Ver proyectos')} · ${projects.length}</b><i>${t('Scroll para ver proyectos')}</i></span><span>${t('Cerrar')} ×</span>
+        <b>${t('Ver proyectos')} · ${projects.length}</b><i>${t('Scroll para ver proyectos')}</i>
       </button>
       <a href="https://www.linkedin.com/in/luis-angel-gir%C3%B3n-ar%C3%A9valo-0b185a321/" target="_blank" rel="noreferrer">LinkedIn</a>
     </footer>

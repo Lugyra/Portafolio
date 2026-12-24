@@ -288,9 +288,7 @@ svg {
   font: 800 italic 15px Arial,sans-serif;
   text-transform: uppercase;
 }
-[data-open-projects][aria-expanded=true] { background: var(--gold); }
-[data-open-projects][aria-expanded=true] span:first-child,
-[data-open-projects][aria-expanded=false] span:last-child,
+[data-open-projects][aria-expanded=true],
 .app-shell:not([data-active-section="proyectos"]) [data-open-projects] { display: none; }
 @media(max-width: 820px) {
   .footer-bar { padding-inline: .65rem; }

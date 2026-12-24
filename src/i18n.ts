@@ -32,7 +32,6 @@ const english: Record<string, string> = {
   "Video": "Video",
   "Ver video": "Watch video",
   "Idioma": "Language",
-  "Cerrar": "Close",
   "Un diorama de cubos texturizados. El trazador de rayos calcula la iluminación, las reflexiones y la refracción en la CPU.": "A textured block diorama. The ray tracer computes lighting, reflections and refraction on the CPU.",
   "Un juego en primera persona que usa raycasting para dar profundidad a paredes texturizadas y representar enemigos con sprites.": "A first-person game that uses raycasting to give textured walls depth and render enemies as sprites.",
   "Simulación en tiempo real del autómata celular de Conway. Cada célula vive o muere según el número de vecinas activas.": "A real-time simulation of Conway’s cellular automaton. Each cell lives or dies based on the number of live neighbors.",
