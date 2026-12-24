@@ -86,19 +86,10 @@ export const renderApp = (root: HTMLElement) => {
   footer.innerHTML = `
     <footer class="footer-bar">
       <a href="https://github.com/Lugyra" target="_blank" rel="noreferrer">GitHub</a>
-      <select class="project-filter" aria-label="${t('Filtrar proyectos')}">
-        <option value="">${t('Todos')} · ${projects.length}</option>
-        <option value="graphics">${t('Gráficas')}</option>
-        <option value="games">${t('Videojuegos')}</option>
-        <option value="web">Web</option>
-        <option value="mobile">${t('Móvil')}</option>
-        <option value="algorithms">${t('Algoritmos')}</option>
-        <option value="ai">${t('IA')}</option>
-      </select>
       <button data-mobile-projects aria-controls="project-list" aria-expanded="false">
         ${t('Ver proyectos')} · ${projects.length}
       </button>
-      <a href="https://www.linkedin.com/in/luis-angel-gir%C3%B3n-ar%C3%A9valo-0b185a321/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="./CV-Luis-Giron-${language}.pdf" download aria-label="${t('Descargar CV')}" title="${t('Descargar CV')}">CV ↓</a>
     </footer>
   `;
   while (footer.firstChild) main.appendChild(footer.firstChild as Node);

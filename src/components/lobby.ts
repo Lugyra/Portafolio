@@ -106,26 +106,7 @@ export const LobbyScreen = (): HTMLElement => {
   const eyebrow = document.createElement('p');
   eyebrow.className = 'eyebrow';
   eyebrow.textContent = t('Modo seleccionado');
-  const zoom = document.createElement('button');
-  zoom.type = 'button';
-  zoom.className = 'project-zoom';
-  zoom.textContent = '↗ ' + t('Ampliar imagen');
-  const viewer = document.createElement('dialog');
-  viewer.className = 'project-viewer';
-  viewer.innerHTML = `<form method="dialog"><strong></strong><button>${t('Volver al lobby')} ×</button></form><img alt="">`;
-  zoom.addEventListener('click', () => {
-    const item = projects[state.selectedProject];
-    viewer.querySelector('strong')!.textContent = item.title;
-    const image = viewer.querySelector('img')!;
-    image.src = item.preview;
-    image.alt = item.title;
-    viewer.showModal();
-  });
-  viewer.addEventListener('click', event => {
-    if (event.target === viewer) viewer.close();
-  });
-  projectCta.append(zoom, eyebrow);
-  section.append(viewer);
+  projectCta.appendChild(eyebrow);
 
   const h1 = document.createElement('h1');
   h1.setAttribute('data-project-mode', '');

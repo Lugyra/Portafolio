@@ -522,12 +522,4 @@
     font-size: 0.78rem;
   }
 }
-.gh-summary, .gh-note { font-size: .88rem; line-height: 1.5; color: #d4deed; }
-.gh-summary p { margin: 0; }
-.gh-summary summary, .gh-summary a { cursor: pointer; color: var(--cyan); display: list-item; margin: .5rem 0; }
-.gh-summary a { display: inline-block; }
-.gh-summary ul { padding-left: 1rem; overflow-wrap: anywhere; }
-.gh-modes { display: flex; gap: .4rem; flex-wrap: wrap; }
-.gh-modes button { background: #10192e; color: white; border-radius: .4rem; padding: .65rem; min-height: 42px; font-weight: bold; }
-.gh-modes button[aria-pressed=true] { background: var(--cyan); color: #07152c; }
 .gh-lang-name { overflow-wrap: anywhere; }

@@ -22,6 +22,7 @@ export const language = preferredLanguage() ?? detectLanguage(
 );
 
 const english: Record<string, string> = {
+  "Repositorios por lenguaje": "Repositories by language",
   "Todos": "All",
   "Gráficas": "Graphics",
   "Videojuegos": "Games",

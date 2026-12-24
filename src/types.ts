@@ -1,7 +1,6 @@
 export type SectionId = 'proyectos' | 'who-i-am' | 'misiones' | 'carrera';
 
 export type Project = {
-  category: 'graphics' | 'games' | 'web' | 'mobile' | 'algorithms' | 'ai';
   title: string;
   mode: string;
   summary: string;

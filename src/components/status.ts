@@ -9,7 +9,6 @@ export const StatusPanel = () => `
 export const BackgroundLayer = () => `
   <div class="background-layer" aria-hidden="true">
     <img src="./assets/backgrounds/lobby-energy-stadium.png" alt="">
-    <img class="project-scene" alt="">
     <span class="background-vignette"></span>
   </div>
 `;

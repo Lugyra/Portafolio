@@ -1,4 +1,4 @@
-import { t, language } from '../i18n';
+import { t } from '../i18n';
 import { avatars } from '../data';
 import { state } from '../state';
 import { screenClass } from '../utils';
@@ -35,10 +35,6 @@ export const ProfileScreen = () => {
       <article class="bio-panel">
         <p class="eyebrow">${t("Biografia del jugador")}</p>
         <h3 data-profile-bio-title>${avatar.bioTitle}</h3>
-        <div class="profile-links">
-          <a href="./CV-Luis-Giron-${language}.pdf" download>${t('Descargar CV')} ↓</a>
-          <a href="https://www.linkedin.com/in/luis-angel-gir%C3%B3n-ar%C3%A9valo-0b185a321/" target="_blank" rel="noreferrer">${t('Contactar')} ↗</a>
-        </div>
         <p data-profile-bio-text>${avatar.bioText}</p>
         <div class="stat-grid">
           ${avatar.stats.map((stat, index) => `<span><strong data-profile-stat-value="${index}">${stat.value}</strong><em data-profile-stat-label="${index}">${stat.label}</em></span>`).join('')}

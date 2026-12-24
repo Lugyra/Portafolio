@@ -14,7 +14,6 @@ export const navItems: { id: SectionId; label: string }[] = [
 export const projects: Project[] = [
   {
     title: 'SpaceTravel',
-    category: 'graphics',
     mode: 'Rust + raylib',
     summary: t('Programé la navegación de la nave y ajusté el detalle de los planetas según la distancia en un sistema solar renderizado por CPU.'),
     stack: ['Rust', 'raylib'],
@@ -25,7 +24,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Bodegas E-Commerce Platform',
-    category: 'web',
     mode: t('Inventario + Pedidos — Vue 3 + Express'),
     summary:
       t('Tienda en línea con gestión de inventario, pedidos y promociones.'),
@@ -37,7 +35,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Raytracing',
-    category: 'graphics',
     mode: 'Rust · CPU',
     summary: t('Un diorama de cubos texturizados. El trazador de rayos calcula la iluminación, las reflexiones y la refracción en la CPU.'),
     stack: ['Rust', 'Ray tracing'],
@@ -48,7 +45,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Logic Explorer',
-    category: 'algorithms',
     mode: 'Go + WebAssembly',
     summary: t('Implementé la vista paso a paso del árbol de evaluación y colaboré en la búsqueda de modelos y contramodelos para fórmulas de primer orden.'),
     stack: ['Go', 'WebAssembly', 'TypeScript'],
@@ -59,7 +55,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Droom Ball',
-    category: 'games',
     mode: 'Rust · Raycasting',
     summary: t('Un juego en primera persona que usa raycasting para dar profundidad a paredes texturizadas y representar enemigos con sprites.'),
     stack: ['Rust', 'raylib'],
@@ -70,7 +65,6 @@ export const projects: Project[] = [
   },
   {
     title: 'AEQUVG Portal',
-    category: 'web',
     mode: 'Nuxt + Elysia',
     summary: t('Para la Asociación de Estudiantes de Química de la UVG trabajé en el catálogo de tesis, los filtros por categoría, la moderación de comentarios y las pruebas de integración.'),
     stack: ['Nuxt', 'Elysia', 'Prisma', 'PostgreSQL'],
@@ -81,7 +75,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Mook / Selma',
-    category: 'ai',
     mode: 'TypeScript + MCP',
     summary: t('Trabajé en las respuestas que comparan películas con sus libros, las referencias a fuentes y una herramienta para ejecutar evaluaciones por versión.'),
     stack: ['TypeScript', 'MCP', 'WebSocket'],
@@ -92,7 +85,6 @@ export const projects: Project[] = [
   },
   {
     title: t('Recomendador de Videojuegos'),
-    category: 'algorithms',
     mode: t('Grafos + IA — Neo4j + Flask'),
     summary:
       t('Sistema de recomendación personalizada con base de datos en grafo Neo4j y API REST en Flask. Algoritmo que analiza preferencias, amistades y similitudes entre juegos para sugerir top 3.'),
@@ -103,7 +95,6 @@ export const projects: Project[] = [
   },
   {
     title: 'KStore Galaxy',
-    category: 'web',
     mode: t('Sistema de BD + TypeScript'),
     summary:
       t('Proyecto final de Base de Datos 1: modelado relacional, queries avanzadas y frontend en TypeScript para visualizar y operar la base de datos.'),
@@ -114,7 +105,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Parachute MCP',
-    category: 'ai',
     mode: 'Python · MCP',
     summary: t('Un servidor MCP reúne herramientas de preguntas frecuentes, clima y citas. El sistema multiagente se comunica mediante A2A.'),
     stack: ['Python', 'MCP', 'A2A'],
@@ -125,7 +115,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Conneto Backend',
-    category: 'web',
     mode: 'API REST — Spring Boot + MySQL',
     summary:
       t('Backend de Conneto en Java con Spring Boot. Gestiona la lógica de negocio completa y se conecta a MySQL. 129 commits, arquitectura REST robusta con Java 17.'),
@@ -136,7 +125,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Conneto Frontend',
-    category: 'web',
     mode: t('Plataforma de Colaboración — Next.js'),
     summary:
       t('Frontend de Conneto, una plataforma para fomentar colaboración entre equipos con impacto social. Construido con Next.js, TypeScript y Tailwind CSS. Deployado en Vercel.'),
@@ -147,7 +135,6 @@ export const projects: Project[] = [
   },
   {
     title: 'MoodNutri',
-    category: 'mobile',
     mode: t('App Android — Nutrición + Mood'),
     summary:
       t('Aplicación móvil en Kotlin que conecta el estado de ánimo del usuario con recomendaciones nutricionales. UI nativa con Jetpack Compose.'),
@@ -158,7 +145,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Full Stack Web App',
-    category: 'web',
     mode: 'Backend Go + Frontend JS',
     summary:
       t('Proyecto full stack con backend en Go (servidor, rutas, API) y frontend en JavaScript. Demuestra criterio técnico en decisiones de arquitectura y deploy.'),
@@ -169,7 +155,6 @@ export const projects: Project[] = [
   },
   {
     title: t('Interprete Lisp → Java'),
-    category: 'algorithms',
     mode: t('Lenguajes — Compiladores'),
     summary:
       t('Intérprete del lenguaje Lisp implementado en Java. Parseo de expresiones, evaluación de árboles sintácticos y aritmética funcional. Proyecto de compiladores con 93 commits.'),
@@ -180,7 +165,6 @@ export const projects: Project[] = [
   },
   {
     title: 'GenAI Mobile',
-    category: 'mobile',
     mode: t('IA Generativa en Android'),
     summary:
       t('Integración de modelos de IA generativa en una aplicación Android nativa. Kotlin con llamadas a APIs de IA para generar contenido en tiempo real.'),
@@ -191,7 +175,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Parachute Agents',
-    category: 'ai',
     mode: 'Python · AI',
     summary: t('Dos implementaciones del asistente de Parachute permiten comparar la coordinación centralizada y descentralizada de agentes.'),
     stack: ['Python'],
@@ -202,7 +185,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Parachute FAQ',
-    category: 'ai',
     mode: 'Go · RAG',
     summary: t('Asistente de terminal que responde preguntas sobre un evento de paracaidismo usando las preguntas frecuentes como contexto.'),
     stack: ['Go', 'RAG'],
@@ -213,7 +195,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Huffman',
-    category: 'algorithms',
     mode: 'Java · Huffman',
     summary: t('Compresor y descompresor de archivos que utiliza un árbol de Huffman para asignar códigos más cortos a los símbolos frecuentes.'),
     stack: ['Java', 'Huffman'],
@@ -224,7 +205,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Game of Life',
-    category: 'graphics',
     mode: 'Rust · Conway',
     summary: t('Simulación en tiempo real del autómata celular de Conway. Cada célula vive o muere según el número de vecinas activas.'),
     stack: ['Rust', 'raylib'],
@@ -235,7 +215,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Snake JS',
-    category: 'games',
     mode: t('Videojuego en Canvas'),
     summary:
       t('Juego Snake implementado con HTML Canvas y JavaScript vanilla. Game loop, detección de colisiones y control de estado sin frameworks.'),
@@ -246,7 +225,6 @@ export const projects: Project[] = [
   },
   {
     title: t('Calculadora Web'),
-    category: 'web',
     mode: t('Lab TypeScript — UI Interactiva'),
     summary:
       t('Calculadora construida en TypeScript puro con lógica de estado propia, manejo de eventos y diseño accesible. Sin librerías externas.'),
@@ -257,7 +235,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Password Meter',
-    category: 'web',
     mode: t('Seguridad + UX TypeScript'),
     summary:
       t('Medidor de seguridad de contraseñas en tiempo real con feedback visual, análisis de entropía y criterios de fortaleza. TypeScript sin dependencias.'),
@@ -268,7 +245,6 @@ export const projects: Project[] = [
   },
   {
     title: 'Hex ↔ Dec',
-    category: 'algorithms',
     mode: 'Java · 0xFF',
     summary: t('Conversión bidireccional entre números decimales y hexadecimales en Java.'),
     stack: ['Java'],

@@ -337,6 +337,3 @@
     grid-template-columns: 1fr;
   }
 }
-.profile-links { display:flex; gap:.55rem; flex-wrap:wrap; margin:1rem 0; }
-.profile-links a { padding:.75rem; border:1px solid var(--cyan); border-radius:.45rem; color:var(--cyan); font-weight:700; font-size:.92rem; }
-.profile-links a:first-child, .profile-links a:hover { color:#07152c; background:var(--cyan); }

@@ -109,23 +109,8 @@ export const CareerScreen = () => `
             </div>
           </div>
 
-          <div class="gh-summary">
-            <p data-scope></p>
-            <details>
-              <summary>${t("Repositorios de organizaciones")}</summary>
-              <ul data-org-list></ul>
-            </details>
-            <a href="https://github.com/Lugyra#contribution-activity" target="_blank" rel="noreferrer">
-              <b data-contributions></b> ${t("contribuciones en los últimos 12 meses")} ↗
-            </a>
-          </div>
           <div class="gh-langs-wrap">
-            <div class="gh-modes" role="group" aria-label="${t("Lenguajes")}">
-              <button data-metric="repos">${t("Todos los lenguajes")}</button>
-              <button data-metric="primary">${t("Principal")}</button>
-              <button data-metric="commits">Commits</button>
-            </div>
-            <p class="gh-note" data-gh-note></p>
+            <p class="eyebrow" style="margin-bottom:0.6rem">${t("Repositorios por lenguaje")}</p>
             <div class="gh-langs" data-gh-langs>
               <div class="gh-loading">${t("Cargando estadísticas…")}</div>
             </div>
