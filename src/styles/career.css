@@ -361,6 +361,17 @@
   color: var(--green);
   font-size: 0.65rem;
   letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.gh-stats-header a { color: inherit; }
+.gh-live-badge:not(.is-live) {
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--line);
+  letter-spacing: 0;
+}
+.gh-live-badge.is-live {
   animation: live-pulse 2.4s ease-in-out infinite;
 }
 
