@@ -1,22 +1,26 @@
+import { lobbyTracks } from '../musicLibrary';
 import { t } from '../i18n';
 import { icon } from '../icons';
 import { musicPlaylist } from '../data';
 
 export const MusicPlayer = (): string => `
-  <aside class="music-player" aria-label="${t('Reproductor de música')}">
+  <aside class="music-player" aria-label="${t('Música del lobby')}">
     <div class="lisa-token" aria-hidden="true"><span>♪</span></div>
     <div class="track-copy">
       <p class="eyebrow">${t('Música del lobby')}</p>
-      <strong data-track-title aria-live="polite">${t('Tu música local')}</strong>
-      <span data-track-status>${t('Sin subir archivos')}</span>
+      <strong data-track-title aria-live="polite">${t('Mi playlist')}</strong>
+      <span data-track-status>${t('Se abre en otra pestaña')}</span>
     </div>
-    <input type="file" data-local-files multiple accept="audio/*" hidden>
     <div class="music-actions">
-      <button type="button" data-pick-files>${t('Elegir música')}</button>
       <a href="https://www.youtube.com/playlist?list=${musicPlaylist.id}" target="_blank"
-         rel="noopener noreferrer">${t('Playlist de YouTube')} ↗</a>
+         rel="noopener noreferrer">${t('Escuchar en YouTube')} ↗</a>
     </div>
-    <div class="local-controls" hidden>
+    ${lobbyTracks.length ? controls() : ''}
+  </aside>
+`;
+
+function controls() {
+  return `<div class="local-controls">
       <audio preload="metadata"></audio>
       <div class="music-controls">
         <button data-audio-prev aria-label="${t('Canción anterior')}">${icon('skipBack')}</button>
@@ -35,6 +39,5 @@ export const MusicPlayer = (): string => `
           aria-label="${t('Volumen')}">
         <output data-level></output>
       </div>
-    </div>
-  </aside>
-`;
+    </div>`;
+}

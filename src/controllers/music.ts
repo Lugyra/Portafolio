@@ -1,3 +1,4 @@
+import { lobbyTracks as queue } from '../musicLibrary';
 import { t } from '../i18n';
 import { icon } from '../icons';
 import { state, setState, subscribe } from '../state';
@@ -11,10 +12,9 @@ function clock(seconds: number) {
 }
 
 export function initMusicPlayer() {
+  if (!queue.length) return;
   const panel = document.querySelector<HTMLElement>('.music-player')!;
   const audio = panel.querySelector('audio')!;
-  const files = panel.querySelector<HTMLInputElement>('[data-local-files]')!;
-  const pick = panel.querySelector<HTMLButtonElement>('[data-pick-files]')!;
   const title = panel.querySelector<HTMLElement>('[data-track-title]')!;
   const status = panel.querySelector<HTMLElement>('[data-track-status]')!;
   const play = panel.querySelector<HTMLButtonElement>('[data-audio-play]')!;
@@ -23,11 +23,8 @@ export function initMusicPlayer() {
   const seek = panel.querySelector<HTMLInputElement>('[data-audio-progress]')!;
   const volume = panel.querySelector<HTMLInputElement>('[data-volume]')!;
   const mute = panel.querySelector<HTMLButtonElement>('[data-mute]')!;
-  let queue: File[] = [];
   let index = 0;
-  let source = '';
 
-  // Only preferences are persisted. The audio stays on the visitor's device.
   try {
     const level = Number(localStorage.getItem(levelKey) ?? 20);
     if (Number.isFinite(level) && level >= 0 && level <= 100) volume.value = String(level);
@@ -78,27 +75,14 @@ export function initMusicPlayer() {
   }
   function select(track: number, resume: boolean) {
     audio.pause();
-    if (source) URL.revokeObjectURL(source);
     index = (track + queue.length) % queue.length;
-    source = URL.createObjectURL(queue[index]);
-    audio.src = source;
+    audio.src = queue[index].url;
     title.title = title.textContent = queue[index].name;
     status.textContent = `${index + 1} / ${queue.length}`;
     updateTime();
     if (resume) start();
   }
-  pick.onclick = () => files.click();
-  files.onchange = () => {
-    if (!files.files?.length) return;
-    queue = Array.from(files.files);
-    files.value = '';
-    panel.querySelector<HTMLElement>('.local-controls')!.hidden = false;
-    prev.disabled = next.disabled = queue.length < 2;
-    select(0, false);
-    if (window.matchMedia("(max-width: 820px)").matches) {
-      panel.scrollIntoView({ block: "center" });
-    }
-  };
+  prev.disabled = next.disabled = queue.length < 2;
   prev.onclick = () => select(index - 1, !audio.paused);
   next.onclick = () => select(index + 1, !audio.paused);
   play.onclick = () => audio.paused ? start() : audio.pause();
@@ -112,6 +96,7 @@ export function initMusicPlayer() {
     if (state.isPlaying !== playing) setState({ isPlaying: playing });
   }
   audio.onplay = audio.onpause = sync;
+  select(0, false);
   const pauseIfHidden = () => { if (!canPlay()) audio.pause(); };
   subscribe(pauseIfHidden);
   document.addEventListener('visibilitychange', pauseIfHidden);
