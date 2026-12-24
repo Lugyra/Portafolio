@@ -12,10 +12,47 @@ export const navItems: { id: SectionId; label: string }[] = [
 
 export const projects: Project[] = [
   {
+    title: 'SpaceTravel',
+    mode: 'Rust + raylib',
+    summary: t('Programé la navegación de la nave y ajusté el detalle de los planetas según la distancia en un sistema solar renderizado por CPU.'),
+    stack: ['Rust', 'raylib'],
+    reward: '15K PE',
+    url: 'https://github.com/Graficas-por-Computadora-2026/Proyecto-3-Space-Travel',
+    preview: './assets/Projects/spacetravel.svg',
+  },
+  {
+    title: 'Logic Explorer',
+    mode: 'Go + WebAssembly',
+    summary: t('Implementé la vista paso a paso del árbol de evaluación y colaboré en la búsqueda de modelos y contramodelos para fórmulas de primer orden.'),
+    stack: ['Go', 'WebAssembly', 'TypeScript'],
+    reward: '15K PE',
+    url: 'https://github.com/MarceloDetlefsen/proy3-logica',
+    demo: 'https://marcelodetlefsen.github.io/proy3-logica/',
+    preview: './assets/Projects/logic.svg',
+  },
+  {
+    title: 'AEQUVG Portal',
+    mode: 'Nuxt + Elysia',
+    summary: t('Para la Asociación de Estudiantes de Química de la UVG trabajé en el catálogo de tesis, los filtros por categoría, la moderación de comentarios y las pruebas de integración.'),
+    stack: ['Nuxt', 'Elysia', 'Prisma', 'PostgreSQL'],
+    reward: '15K PE',
+    url: 'https://github.com/alemanuel18/aequvg-frontend',
+    preview: './assets/Projects/aequvg.svg',
+  },
+  {
+    title: 'Mook / Selma',
+    mode: 'TypeScript + MCP',
+    summary: t('Trabajé en las respuestas que comparan películas con sus libros, las referencias a fuentes y una herramienta para ejecutar evaluaciones por versión.'),
+    stack: ['TypeScript', 'MCP', 'WebSocket'],
+    reward: '15K PE',
+    url: 'https://github.com/AI-Engineering-Creativity-2026/Proyecto-1',
+    preview: './assets/Projects/mook.svg',
+  },
+  {
     title: 'Bodegas E-Commerce Platform',
     mode: t('Inventario + Pedidos — Vue 3 + Express'),
     summary:
-      'Full-stack enterprise e-commerce platform with inventory management, order processing, and promotions engine.',
+      t('Tienda en línea con gestión de inventario, pedidos y promociones.'),
     stack: ['Vue 3', 'TypeScript', 'Express', 'PostgreSQL', 'Docker', 'Prisma', 'Clerk', 'Cloudflare R2'],
     reward: '20K PE',
     demo: './assets/Projects/demos/bodegasdelicores.webm',
