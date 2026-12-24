@@ -39,6 +39,7 @@ export const ProjectFloatingList = (): HTMLElement => {
     preview.className = 'project-float-preview';
     const img = document.createElement('img');
     img.src = item.preview;
+    if (/\/(life|aequvg|agents|mcp|ball)\./.test(item.preview)) img.dataset.contain = '';
     img.alt = '';
     preview.appendChild(img);
     button.appendChild(preview);

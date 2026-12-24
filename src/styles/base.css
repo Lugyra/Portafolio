@@ -314,3 +314,17 @@ svg {
 @media(min-width:821px) {
   .app-shell:has(.project-float-list.open) .language-rail { top: 1rem; }
 }
+
+[data-open-projects] i { display: none; }
+@media(min-width:821px) {
+  [data-open-projects][aria-expanded=false] {
+    background: transparent;
+    color: #f4f8ff;
+    font: .76rem "Courier New", monospace;
+    letter-spacing: .22em;
+    transform: translateX(-50%);
+  }
+  [data-open-projects] b { display: none; }
+  [data-open-projects] i { display: inline; font-style: normal; }
+  [data-open-projects] i::after { content: " ↓"; color: var(--cyan); }
+}

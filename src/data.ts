@@ -18,7 +18,8 @@ export const projects: Project[] = [
     stack: ['Rust', 'raylib'],
     reward: '15K PE',
     url: 'https://github.com/Graficas-por-Computadora-2026/Proyecto-3-Space-Travel',
-    preview: './assets/Projects/spacetravel.svg',
+    demo: './assets/Projects/demos/spacetravel.mp4',
+    preview: './assets/Projects/spacetravel.webp',
   },
   {
     title: 'Logic Explorer',
@@ -28,7 +29,7 @@ export const projects: Project[] = [
     reward: '15K PE',
     url: 'https://github.com/MarceloDetlefsen/proy3-logica',
     demo: 'https://marcelodetlefsen.github.io/proy3-logica/',
-    preview: './assets/Projects/logic.svg',
+    preview: './assets/Projects/logic.png',
   },
   {
     title: 'AEQUVG Portal',
@@ -37,7 +38,8 @@ export const projects: Project[] = [
     stack: ['Nuxt', 'Elysia', 'Prisma', 'PostgreSQL'],
     reward: '15K PE',
     url: 'https://github.com/alemanuel18/aequvg-frontend',
-    preview: './assets/Projects/aequvg.svg',
+    demo: './assets/Projects/aequvg.png',
+    preview: './assets/Projects/aequvg.png',
   },
   {
     title: 'Mook / Selma',
@@ -46,7 +48,8 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'MCP', 'WebSocket'],
     reward: '15K PE',
     url: 'https://github.com/AI-Engineering-Creativity-2026/Proyecto-1',
-    preview: './assets/Projects/mook.svg',
+    demo: './assets/Projects/mook.png',
+    preview: './assets/Projects/mook.png',
   },
   {
     title: 'Bodegas E-Commerce Platform',
@@ -146,7 +149,8 @@ export const projects: Project[] = [
     stack: ['Rust', 'Ray tracing'],
     reward: '10K PE',
     url: 'https://github.com/Graficas-por-Computadora-2026/Proyecto-2-Raytracing',
-    preview: './assets/Projects/raytracing.svg',
+    demo: './assets/Projects/demos/raytracing.mp4',
+    preview: './assets/Projects/raytracing.webp',
   },
   {
     title: 'Droom Ball',
@@ -155,7 +159,8 @@ export const projects: Project[] = [
     stack: ['Rust', 'raylib'],
     reward: '10K PE',
     url: 'https://github.com/Graficas-por-Computadora-2026/Proyecto-1-Raycasting',
-    preview: './assets/Projects/ball.svg',
+    demo: 'https://youtu.be/LyaE42f7A3Q',
+    preview: './assets/Projects/ball.png',
   },
   {
     title: 'Game of Life',
@@ -164,7 +169,8 @@ export const projects: Project[] = [
     stack: ['Rust', 'raylib'],
     reward: '10K PE',
     url: 'https://github.com/Graficas-por-Computadora-2026/Lab-2-Conway-s-Game-Of-Life',
-    preview: './assets/Projects/life.svg',
+    demo: 'https://raw.githubusercontent.com/Graficas-por-Computadora-2026/Lab-2-Conway-s-Game-Of-Life/main/Lab2.gif',
+    preview: './assets/Projects/life.webp',
   },
   {
     title: 'Huffman',
@@ -173,7 +179,8 @@ export const projects: Project[] = [
     stack: ['Java', 'Huffman'],
     reward: '10K PE',
     url: 'https://github.com/Lugyra/Compresor-y-descompresor-de-archivos',
-    preview: './assets/Projects/huffman.svg',
+    demo: './assets/Projects/huffman.png',
+    preview: './assets/Projects/huffman.png',
   },
   {
     title: 'Hex ↔ Dec',
@@ -182,7 +189,8 @@ export const projects: Project[] = [
     stack: ['Java'],
     reward: '10K PE',
     url: 'https://github.com/Lugyra/Conversor-Hex-a-Dec-y-viceversa',
-    preview: './assets/Projects/dec.svg',
+    demo: './assets/Projects/dec.png',
+    preview: './assets/Projects/dec.png',
   },
   {
     title: 'Parachute FAQ',
@@ -191,7 +199,8 @@ export const projects: Project[] = [
     stack: ['Go', 'RAG'],
     reward: '10K PE',
     url: 'https://github.com/AI-Engineering-Creativity-2026/Hoja-de-trabajo-3---Sistemas-RAG',
-    preview: './assets/Projects/faq.svg',
+    demo: './assets/Projects/demos/faq.mp4',
+    preview: './assets/Projects/faq.webp',
   },
   {
     title: 'Parachute Agents',
@@ -200,7 +209,8 @@ export const projects: Project[] = [
     stack: ['Python'],
     reward: '10K PE',
     url: 'https://github.com/AI-Engineering-Creativity-2026/Hoja-de-trabajo-5---Orquestaci-n',
-    preview: './assets/Projects/agents.svg',
+    demo: './assets/Projects/agents.png',
+    preview: './assets/Projects/agents.png',
   },
   {
     title: 'Parachute MCP',
@@ -209,7 +219,8 @@ export const projects: Project[] = [
     stack: ['Python', 'MCP', 'A2A'],
     reward: '10K PE',
     url: 'https://github.com/AI-Engineering-Creativity-2026/Hoja-de-trabajo-7---Protocolos-Ag-nticos',
-    preview: './assets/Projects/mcp.svg',
+    demo: 'https://youtu.be/0w9NhwwIQfQ',
+    preview: './assets/Projects/mcp.jpg',
   },
   {
     title: 'Snake JS',

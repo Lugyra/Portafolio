@@ -167,7 +167,14 @@ export const updateProjectDetails = () => {
   if (summaryEl) summaryEl.textContent = project.summary;
   if (tagsEl)    tagsEl.innerHTML      = tagRow(project.stack);
   if (linkEl)    linkEl.href           = activeUrl;
-  if (labelEl)   labelEl.textContent   = activeTab === 'demo' ? t('Ver Demo') : t('Ver Proyecto');
+  const [mediaTab, mediaAction] = project.demo === project.preview
+    ? project.preview.endsWith('/agents.png')
+      ? [t('Diagrama'), t('Ver diagrama')] : [t('Captura'), t('Ver captura')]
+    : /youtu\.be|\.(mp4|webm)$/.test(project.demo ?? '')
+      ? [t('Video'), t('Ver video')] : ['Demo', t('Ver Demo')];
+  const mediaLabel = document.querySelector('#project-tab-demo .tab-label');
+  if (mediaLabel) mediaLabel.textContent = mediaTab;
+  if (labelEl) labelEl.textContent = activeTab === 'demo' ? mediaAction : t('Ver Proyecto');
 
   document.querySelectorAll<HTMLElement>('[data-project]').forEach((button) => {
     const isActive = Number(button.dataset.project) === state.selectedProject;
@@ -204,6 +211,7 @@ export const updateProjectDetails = () => {
           tab.appendChild(badge);
         }
       } else {
+        tab.removeAttribute('title');
         tab.classList.remove('disabled');
         tab.removeAttribute('aria-disabled');
         tab.querySelector('.tab-na')?.remove();
