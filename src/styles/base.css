@@ -317,3 +317,9 @@ svg {
 @media(min-width:821px) {
   .app-shell:has(.project-float-list.open) .language-rail { top: 1rem; }
 }
+
+@media (max-width: 820px) {
+  .footer-bar { gap: .25rem; flex-wrap: nowrap; }
+  .footer-bar a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .footer-bar [data-mobile-projects] { position: static; transform: skew(-6deg); white-space: nowrap; }
+}
