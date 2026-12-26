@@ -89,7 +89,7 @@ export const renderApp = (root: HTMLElement) => {
       <button data-mobile-projects aria-controls="project-list" aria-expanded="false">
         ${t('Ver proyectos')} · ${projects.length}
       </button>
-      <a href="https://www.linkedin.com/in/luis-angel-gir%C3%B3n-ar%C3%A9valo-0b185a321/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/luisangelgiron" target="_blank" rel="noreferrer">LinkedIn</a>
       <a href="./CV-Luis-Giron-${language}.pdf" download aria-label="${t('Descargar CV')}" title="${t('Descargar CV')}">CV ↓</a>
     </footer>
   `;
